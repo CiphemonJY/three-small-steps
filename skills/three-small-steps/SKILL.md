@@ -133,7 +133,7 @@ They say one sentence, like "I ran with a friend and picked a race. Update my ca
 
    The color stays the same on every picture of a card. Change it with `--color` only if they ask. Change a step's words with `--change "6.1=New words"`, and take back a mistake with `--undo "2.3"`. If the script says the picture has no words stored in it, read the squares from the picture: the words, which are filled in, and which are outlined. Tell them what you read, ask for their birthday to get `order` from `pick.py`, and write `card.json` again with `"done": ["6.1", "3.1"]`.
 
-3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took. If they've agreed [dates on a calendar](#putting-steps-on-a-calendar), outline today's dated steps instead, `--next "5.1"`, or `--next none` on an empty day.
+3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took. If they've agreed [dates on a calendar](#putting-steps-on-a-calendar), outline today's dated steps instead, `--next "5.1"`, or `--next none` on an empty day. The outlines aren't kept, so repeat `--next` when you draw a story or private picture.
 
 **If they want to share it**, one friend is the best place to start: "Send it to one friend and tell them your next three." For a story, add `--shape story`. If the goal is private, `--private` draws the same card with every word hidden. Give that one another name, like `goal-card-private.png`, and tell them to keep the one with the words for next time. Never post it for them.
 

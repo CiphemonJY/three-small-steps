@@ -162,6 +162,16 @@ class Card(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Could not save"):
                 card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), os.path.join(d, "missing", "c.png")])
 
+    def test_a_private_picture_never_replaces_a_card(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, hidden = os.path.join(d, "a.png"), os.path.join(d, "hidden.png")
+            src = os.path.join(ROOT, "examples", "run-my-first-5k.json")
+            card.main([src, a])
+            for source in (src, a):
+                with self.assertRaisesRegex(ValueError, "another name"):
+                    card.main([source, a, "--private"])
+                card.main([source, hidden, "--private"])
+
     def test_words_changed_and_finished_in_one_go(self):
         got = card.update(card.check(EXAMPLE), done=["Sit down"], change=["8.1=Sit down"])
         self.assertEqual((got["done"], got["steps"][7][0]), (["8.1"], "Sit down"))

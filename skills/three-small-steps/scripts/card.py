@@ -137,7 +137,7 @@ def check(card):
         raise ValueError('"done" is a list of finished steps')
     done = {square(rows, x) for x in card.get("done", [])}
     color = card.get("color", "moss")
-    if color not in COLORS:
+    if not isinstance(color, str) or color not in COLORS:
         raise ValueError(f'"color" is one of: {", ".join(COLORS)}')
     return {"goal": tidy(card["goal"]), "color": color, "order": [int(x) for x in order], "steps": rows,
             "done": sorted(f"{r}.{c}" for r, c in done)}
@@ -271,6 +271,14 @@ def load(path):
         raise ValueError(f"The words in {path} are damaged ({e}). Read them from the picture and write card.json again") from None
 
 
+def has_words(path):
+    """Whether this file is a card, so a picture without words doesn't take its place."""
+    try:
+        return os.path.exists(path) and bool(load(path))
+    except ValueError:
+        return False
+
+
 def pillow():
     try:
         import PIL  # noqa: F401
@@ -324,7 +332,7 @@ def main(argv):
     o = p.parse_args(argv)
     if o.out and not o.out.lower().endswith(".png"):
         raise ValueError("The picture's name must end in .png")
-    if o.private and o.out and os.path.realpath(o.out) == os.path.realpath(o.card):
+    if o.private and o.out and has_words(o.out):
         raise ValueError("Give the private picture another name. It has no words in it, so it can't replace the card")
     card = update(check(load(o.card)), o.done, o.undo, o.change)
     if o.color:
