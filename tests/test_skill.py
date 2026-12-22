@@ -74,6 +74,21 @@ class Card(unittest.TestCase):
         with Image.open(os.path.join(ROOT, "examples", "run-my-first-5k.png")) as im:
             self.assertEqual(im.size, card.draw(EXAMPLE).size)
 
+    def test_the_footer_always_fits(self):
+        paper = (245, 241, 233)
+        for goal in ["Run", "Feel good and finish one thing", "Save money for a new house",
+                     "Finally finish writing the novel I started ten years ago and send it"]:
+            for shape in card.SHAPES:
+                im = card.draw({**EXAMPLE, "goal": goal}, shape)
+                bottom = im.crop((0, im.height - 50, im.width, im.height))
+                self.assertEqual(bottom.getcolors(), [(im.width * 50, paper)], (goal, shape))
+
+    def test_words_break_only_where_they_should(self):
+        from PIL import ImageFont
+        font = ImageFont.truetype(io.BytesIO(card.built_in("bold")), 50)
+        self.assertEqual(card.wrap("Pack tomorrow\u2019s lunch", font, 212), ["Pack", "tomorrow\u2019s", "lunch"])
+        self.assertGreater(len(card.wrap("\u5341\u5206\u3060\u3051\u6b69\u304f", font, 100)), 1)
+
     def test_accents_and_curly_quotes(self):
         c = copy.deepcopy(EXAMPLE)
         c["goal"] = "Apprendre à cuisiner"

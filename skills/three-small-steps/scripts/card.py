@@ -17,8 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PAPER, OAT, LINE, INK, SOFT, WHITE = "#f5f1e9", "#e7dfd0", "#d3cabb", "#2c2a26", "#655f55", "#ffffff"
 SCALE = 2  # drawn at twice the size, so it stays sharp when someone zooms in
 SHAPES = {
-    "post": dict(w=1080, h=1350, top=52, cell=120, goal=88),
-    "story": dict(w=1080, h=1920, top=270, cell=130, goal=96),
+    "post": dict(w=1080, h=1350, top=52, cell=120, goal=88, title=136),
+    "story": dict(w=1080, h=1920, top=270, cell=130, goal=96, title=210),
 }
 # Tried in turn when the words use letters the built-in font doesn't have.
 OTHER_FONTS = [
@@ -66,6 +66,11 @@ class Fonts:
         return self.make(source, round(size * SCALE))
 
 
+def unspaced(word):
+    """Chinese, Japanese and Thai are written without spaces, so those may break between letters."""
+    return any("\u0e00" <= c < "\u0e80" or "\u2e80" <= c < "\ua000" or "\uf900" <= c < "\ufb00" for c in word)
+
+
 def wrap(text, font, width):
     lines = [""]
     for word in text.split():
@@ -75,8 +80,7 @@ def wrap(text, font, width):
             continue
         if lines[-1]:
             lines.append("")
-        # Chinese, Japanese and Thai have no spaces, so those break between letters.
-        for c in [word] if word.isascii() or max(word) < "\u0e00" else word:
+        for c in word if unspaced(word) else [word]:
             if lines[-1] and font.getlength(lines[-1] + c) > width:
                 lines.append("")
             lines[-1] += c
@@ -141,7 +145,7 @@ def draw(card, shape="post"):
     y = s["top"]
     write(margin, y, "My goal bingo card", fonts.get(38, "regular", False), SOFT)
     y += 54
-    title = fit(fonts, goal, s["w"] - 2 * margin, 210, s["goal"], 40)
+    title = fit(fonts, goal, s["w"] - 2 * margin, s["title"], s["goal"], 38)
     if not title:
         raise ValueError("The goal is too long for the card. Keep it under about 60 letters")
     font, lines, step = title
@@ -162,9 +166,11 @@ def draw(card, shape="post"):
                 too_long.append(text)
                 continue
             font, lines, step = words
-            line_y = top + (cell_h - step * len(lines)) / 2 - 2
+            # Centered from the top of the first line's capitals to the bottom of the last line.
+            capital = -font.getbbox("H", anchor="ls")[1] / SCALE
+            line_y = top + (cell_h - capital - step * (len(lines) - 1)) / 2 + capital
             for line in lines:
-                write(x + cell_w / 2, line_y, line, font, INK, "ma")
+                write(x + cell_w / 2, line_y, line, font, INK, "ms")
                 line_y += step
     if too_long:
         raise ValueError(f"Too long to read on a phone, use fewer or shorter words: {'; '.join(too_long)}")
@@ -193,7 +199,7 @@ def main(argv):
     if not o.out.lower().endswith(".png"):
         raise ValueError("The picture's name must end in .png")
     try:
-        with open(o.card, encoding="utf-8") as f:
+        with open(o.card, encoding="utf-8-sig") as f:
             card = json.load(f)
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
         raise ValueError(f"Could not read {o.card}: {e}") from None

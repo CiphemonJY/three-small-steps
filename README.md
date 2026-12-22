@@ -10,8 +10,8 @@ Big goals and New Year's resolutions are easy to set and hard to start. So tell 
 
 - **You get your own card** as a picture to save, share or print. Color in a square whenever you finish one.
 - **You only do three a day.** The other 61 can wait.
-- **Too big? It gets smaller.** Say so, and your AI swaps the step for one that takes five minutes.
-- **It's free**, and it works for any goal.
+- **Too big? It gets smaller.** Say so, and your AI swaps that step for one that takes five minutes.
+- **It's free**, and it works for almost any goal.
 
 ## Get it
 
@@ -32,7 +32,7 @@ You'll get your card as a table. For the picture, add the skill.
 A skill is a small set of instructions your AI keeps. It takes about two minutes, and it's easiest on a computer.
 
 1. **[Download three-small-steps.zip](https://github.com/CiphemonJY/three-small-steps/raw/main/three-small-steps.zip).** Leave it zipped. If your computer unzips it by itself, as Safari does, zip the `three-small-steps` folder again.
-2. In [Claude](https://claude.ai), open **Settings**, then **Capabilities**, and turn on code execution and file creation.
+2. In [Claude](https://claude.ai), open **Settings**, then **Capabilities**, and turn on **Code execution and file creation**. It may be called **Create and edit files**.
 3. Click **Plugins** in the sidebar, then **Add**, then **Upload plugin**, and choose the zip. If your sidebar says **Customize** instead, go to **Skills**, click **+**, then **Create skill**, then **Upload a skill**.
 4. Start a new chat and say: **"Make me a goal bingo card."**
 
