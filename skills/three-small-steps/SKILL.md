@@ -44,7 +44,7 @@ It prints the next three squares, in order. Square 6.1 is row 6, column 1. Write
 
 If they asked for a card in the first place, don't ask again. Show the three, then make it.
 
-**When they've done some**, or come back another day in this chat, run the script with every square they have finished so far, `--done "6.1 3.1"`, and show the next three. Unfinished ones simply come round again. Don't remark on it. If fewer than three come back, an earlier step is holding up the rest. Ask once: "Too big, wrong time, or doesn't matter to you?" Make it smaller, or write a better one for that square. If none come back, all 64 are done. Celebrate, and ask what's next.
+**When they've done some**, or come back another day in this chat, run the script with every square they have finished so far, `--done "6.1 3.1"`, and show the next three. Unfinished ones simply come round again. Don't remark on it. If fewer than three come back and they aren't the last ones left, an earlier step is holding up the rest. Ask once: "Too big, wrong time, or doesn't matter to you?" Make it smaller, or write a better one for that square. If none come back, all 64 are done. Celebrate, and ask what's next.
 
 **If they want different ones**, say yes, one at a time: "Sure. Which one isn't for you?" Then write another step for the same square. Staying in the same three squares is what keeps people from always picking the easy one, and you can say so if they ask.
 
