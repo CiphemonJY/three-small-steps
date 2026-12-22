@@ -11,6 +11,7 @@ Big goals and New Year's resolutions are easy to set and hard to start. So tell 
 - **You get your own goal card** as a picture to save, share or print. Color in a square whenever you finish one.
 - **You only do three a day.** The other 61 can wait.
 - **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it.
+- **It fits you.** Your AI uses what it already knows about you, or asks a couple of short questions.
 - **Too big? It gets smaller.** Say so, and your AI swaps that step for one that takes five minutes.
 - **It's free**, and it works for almost any goal.
 
@@ -18,15 +19,19 @@ Big goals and New Year's resolutions are easy to set and hard to start. So tell 
 
 ### Just try it
 
-Copy this into any AI chat app and change the first line. There's nothing to install.
+Never used AI much? Start here. Open any AI chat app, such as Claude, ChatGPT or Gemini, paste this in and change the first line. There's nothing to install.
 
 ```
 My goal: run my first 5K
 
-Cut my goal into 64 small steps, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is small enough for an ordinary day, and sounds like something I'd be glad to do. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Then pick three steps from column 1 for me to do today. Don't let me choose. If I say one is too big, make it smaller.
+First, tell me in two lines what you already know about me that could help, so I can correct it. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
+
+Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is small enough for an ordinary day, and sounds like something I'd be glad to do. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
+
+Then pick three steps from column 1 for me to do today. Don't let me choose. If I say one is too big, make it smaller.
 ```
 
-You'll get your card as a table. For the picture, add the skill.
+You'll get your steps as a table. For the picture, and three steps picked by code, add the skill.
 
 ### Add it to Claude
 
@@ -57,16 +62,29 @@ npx skills add CiphemonJY/three-small-steps
 >
 > **You:** Starting fresh.
 >
-> **AI:** When's your birthday? It sets the order your steps come up in.
+> **AI:** What usually gets in the way?
+>
+> **You:** I'm shy, and I work late.
+>
+> **AI:** Got it: small groups, and days when you're off. When's your birthday? It sets the order your steps come up in.
 >
 > **You:** May 20, 1990
 >
 > **AI:** Your goal: Meet someone. Here are your three for today.
 > 1. Pick a night to go out
 > 2. Say hi to someone new
-> 3. Plan a date you'd enjoy
+> 3. Take yourself somewhere fun
 >
 > If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
+
+## What you just learned
+
+You can use AI this way for almost anything, not just goals.
+
+1. **Give it background.** "I work late and I'm shy" gets you a better answer than "help me meet people".
+2. **Ask what it's assuming.** Then correct it. It can be wrong and still sound sure.
+3. **Ask for a smaller step.** "That's too much, what's the first five minutes?" works on taxes, too.
+4. **Keep private things private.** Leave out what you wouldn't want saved or shared.
 
 ## The board
 
@@ -81,7 +99,7 @@ It's superstition, and it does two useful things:
 - **It gives you somewhere to start.** With 64 steps in front of you, choosing is where people get lost.
 - **It keeps you honest.** Left to ourselves, we pick the comfortable one again and again. Your birthday doesn't know which one that is.
 
-The three are picked by code, not by the AI: same birthday, same order. If you miss a few days, nothing is skipped. The same steps are there when you come back. If you'd rather not give your birthday, say so and it will use a stand-in.
+The three are picked by code, not by the AI: same birthday, same order. If you miss a few days, nothing is skipped: tell your AI what's done, and the next three pick up from there. If you'd rather not give your birthday, say so and it will use a stand-in.
 
 ## Good to know
 

@@ -10,7 +10,7 @@ A goal is easy to set and hard to start. This cuts it into 64 small steps, the m
 ## Rules
 
 - **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply under about six short lines. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
-- Keep nothing for later except the card picture they asked for. The birthday goes to `pick.py` and nowhere else, never on the card. No dates, times or places from their schedule go on the card either.
+- Keep nothing for later except the card picture they asked for. The birthday goes to `pick.py` and nowhere else, never on the card.
 - Never choose the three yourself. Run the script. If a script prints an `error`, fix what it says and run it again.
 - It is a nudge, not a prediction. Never promise a result, and make no claims about health, money, relationships or fate.
 - "Key steps come first, and your birthday sets the order of the rest" is enough explanation. If they ask how, tell the truth: it uses their birth day's place in the 60-day cycle of the Chinese calendar, the one used for BaZi birth charts. It's superstition, and the code only uses it to choose.
@@ -23,7 +23,7 @@ Ask these one at a time, and skip any they already answered.
 
 1. **"What's your goal or resolution?"** If they aren't sure, use "Feel good and finish one thing". If it could mean two different things, ask which.
 
-2. **"Do you already have a plan for it, or are we starting fresh?"** If they have one, build around it. Don't replace it. Use fewer steps for making a plan, and more for starting it, sticking with it and adjusting it.
+2. **What fits them.** See [Make it fit them](#make-it-fit-them).
 
 3. **"When's your birthday? It sets the order your steps come up in."** Year, month and day. If they'd rather not say, use 2000-01-01 and carry on.
 
@@ -38,15 +38,33 @@ It prints the next three squares, in order. Square 6.1 is row 6, column 1. Write
 > Your goal: Meet someone. Here are your three for today.
 > 1. Pick a night to go out
 > 2. Say hi to someone new
-> 3. Plan a date you'd enjoy
+> 3. Take yourself somewhere fun
 >
 > If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
 
 If they asked for a card in the first place, don't ask again. Show the three, then make it.
 
-**When they've done some**, or come back another day in this chat, run the script with every square they have finished so far, `--done "6.1 3.1"`, and show the next three. Unfinished ones simply come round again. Don't remark on it.
+**When they've done some**, or come back another day in this chat, run the script with every square they have finished so far, `--done "6.1 3.1"`, and show the next three. Unfinished ones simply come round again. Don't remark on it. If fewer than three come back, an earlier step is holding up the rest. Ask once: "Too big, wrong time, or doesn't matter to you?" Make it smaller, or write a better one for that square. If none come back, all 64 are done. Celebrate, and ask what's next.
 
 **If they want different ones**, say yes, one at a time: "Sure. Which one isn't for you?" Then write another step for the same square. Staying in the same three squares is what keeps people from always picking the easy one, and you can say so if they ask.
+
+## Make it fit them
+
+Two people with the same goal should get clearly different cards.
+
+**If you remember this person**, from memory, past chats or a project, use what helps the steps fit: their schedule, what they already have or have tried, what they enjoy, how they like to work, and what tends to get in their way. Say what you're using in one or two lines before you write, so they can correct it: "I'm planning around your evening shifts and the bike you already have. Did I get that right?" Then wait for their answer.
+
+**If you don't**, ask up to three short questions, one at a time, and stop as soon as you have enough:
+
+- "Do you already have a plan for it, or are we starting fresh?"
+- "What do you already have, or have you tried, that could help?"
+- "What usually gets in the way?"
+
+Never pretend to remember something, and never fill a gap with a guess.
+
+**If they already have a plan**, build around it. Don't replace it. Use fewer steps for making a plan, and more for starting it, sticking with it and adjusting it.
+
+**Keep private things off the steps**, because people share the card: health, money trouble, relationships, other people's names, where they live or work, and dates or times from their schedule. If one matters for a step, ask in the chat first, and word the step so it gives nothing away. The goal itself is theirs to put on the card. Never label their personality or guess at a condition.
 
 ## Writing the steps
 
@@ -75,14 +93,14 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
 1. **Write all 64 steps.** Put the three they already have in their own squares, in the same words. Then check every one:
    - Finish the sentence "This helps with the goal because..." If it takes a stretch, replace the step.
-   - Read the card column by column. If a step comes too late to be useful, or before something it needs, move it.
+   - Read the card column by column. If a step comes too late to be useful, or before something it needs, move it. For each step, ask what has to be true first, like a date being set or an amount being known, and check that an earlier column does it.
 
 2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `today` is the three from the script.
 
    ```json
    {
      "goal": "Meet someone",
-     "today": ["Pick a night to go out", "Say hi to someone new", "Plan a date you'd enjoy"],
+     "today": ["Pick a night to go out", "Say hi to someone new", "Take yourself somewhere fun"],
      "steps": [["Take a walk where people are", "... 8 in all"], ["... 8 rows in all"]]
    }
    ```

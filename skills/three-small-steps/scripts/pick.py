@@ -5,7 +5,9 @@
 
 A square is written row.column. Column 1 holds the key steps, and later columns can rely on
 earlier ones. The birthday puts the eight rows in an order. The next three are the earliest
-unfinished squares, never two from the same row, so nothing is skipped after a break.
+unfinished squares, never two from the same row, so nothing is skipped after a break. None is
+more than one column past the earliest unfinished one, so whatever a step may rely on is
+either done or listed above it.
 Nothing to install, no network, nothing saved.
 """
 import argparse
@@ -43,7 +45,8 @@ def next_three(dob, done=()):
         column = next((c for c in range(1, 9) if (row, c) not in done), None)
         if column:
             waiting.append((column, place, row))
-    return [(row, column) for column, _, row in sorted(waiting)[:3]]
+    waiting.sort()
+    return [(row, column) for column, _, row in waiting[:3] if column <= waiting[0][0] + 1]
 
 
 def read_birthday(text):

@@ -9,6 +9,7 @@ import tempfile
 import unittest
 import zipfile
 from datetime import date, timedelta
+from random import Random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "three-small-steps")
@@ -53,6 +54,19 @@ class Pick(unittest.TestCase):
         self.assertEqual(pick.next_three(dob, []), first)
         self.assertIn(first[0], pick.next_three(dob, first[1:]))
         self.assertEqual(pick.next_three(dob, [(r, c) for r in range(1, 9) for c in range(1, 9)]), [])
+
+    def test_whatever_a_step_relies_on_is_done_or_listed_above_it(self):
+        random = Random(1)
+        for b in range(60):
+            dob, done = date(1990, 1, 1) + timedelta(b), set()
+            avoided = set(random.sample([(r, c) for r in range(1, 9) for c in range(1, 9)], 6))
+            for _ in range(80):
+                three = pick.next_three(dob, done)
+                self.assertTrue(three)
+                for i, (_, column) in enumerate(three):
+                    earlier = {(r, c) for r in range(1, 9) for c in range(1, column)}
+                    self.assertLessEqual(earlier - done, set(three[:i]))
+                done |= {s for s in three if s not in avoided and random.random() < 0.6}
 
     def test_race_day_is_marked_before_race_day(self):
         dob, done, words = date(1990, 5, 20), [], []
