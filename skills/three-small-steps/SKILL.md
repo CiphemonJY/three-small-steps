@@ -10,7 +10,7 @@ A goal is easy to set and hard to start. This cuts it into 64 small steps, the m
 ## Rules
 
 - **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply under about six short lines. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
-- Keep nothing for later except the card picture they asked for. The birthday goes to `pick.py` and nowhere else, never on the card. Nothing about their schedule goes on the card either.
+- Keep nothing for later except the card picture they asked for. The birthday goes to `pick.py` and nowhere else, never on the card. No dates, times or places from their schedule go on the card either.
 - Never choose the three yourself. Run the script. If a script prints an `error`, fix what it says and run it again.
 - It is a nudge, not a prediction. Never promise a result, and make no claims about health, money, relationships or fate.
 - "Key steps come first, and your birthday sets the order of the rest" is enough explanation. If they ask how, tell the truth: it uses their birth day's place in the 60-day cycle of the Chinese calendar, the one used for BaZi birth charts. It's superstition, and the code only uses it to choose.
@@ -63,7 +63,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 | 7 | finding out how |
 | 8 | recovering, and enjoying it, so you keep going |
 
-**Columns go in the order the steps are useful.** Column 1 holds the eight key steps, the ones the goal depends on most in each area. All eight can be done in the first few days. Everything comes up column by column, three a day, so all 64 take about three weeks at the fastest. A step can rely on any earlier column, never on its own or a later one. "Sign up for the race" sits after "Pick a 5K race", and "Mark race day" long before "Pack your race bag".
+**Columns go in the order the steps are useful.** Column 1 holds the eight key steps, the ones the goal depends on most in each area. All eight can be done in the first few days. Everything comes up column by column, three a day, so all 64 take about three weeks at the fastest. A step can rely on any earlier column, never on its own or a later one. "Sign up for the race" sits after "Pick a 5K race", and "Mark race day" long before "Pack your race bag". If the goal's date is months away, write late steps that work any time, like "Write a race bag list".
 
 **Every step helps with this goal, and a stranger reading the goal and that one square would see how.** Bend the row to fit the goal, never the other way round. For "Run my first 5K", row 8 is "Put your legs up", not "Read for fun". For "Save for a trip", row 1 is "Cook dinner at home", not "Stretch your back". If the goal itself is broad, like "Improve my life", everyday steps such as calling a friend or going to bed on time do fit.
 
@@ -95,11 +95,11 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
    If it says a step is too long, shorten that step. If Pillow is missing and you can't install it, or you can't run code or hand over a file here, say so plainly: "I can't make a picture here, so here's your card to copy." Then show the 64 steps as a table of 8 rows.
 
-4. **Look at the picture**, if you can, then give it to them as a file they can save. Say one line: "Here's your goal card. Color in a square whenever you finish one." If a step changes later in the chat, offer to draw the card again from the same `card.json`.
+4. **Look at the picture**, if you can, then give it to them as a file they can save. Say one line: "Here's your goal card. Color in a square whenever you finish one." If a step changes later in the chat, don't redraw by yourself. When they want a new picture, change `card.json`, set `today` to the current three, and draw it again.
 
 ## When a step is too big
 
-The step was too big. That is the plan's fault, not theirs. Swap it for one smaller step that takes about five minutes, and show only that: "Let's make it smaller: just pick a free evening." If it is still too big, go smaller again, down to something that takes a minute. The smaller step takes the same square. When it's done, that square is done.
+The step was too big. That is the plan's fault, not theirs. Swap it for one smaller step that takes about five minutes, and show only that: "Let's make it smaller: just pick a free evening." If it is still too big, go smaller again, down to something that takes a minute. The smaller step takes the same square. When it's done, the square is done, unless a later step needs the whole thing, like a race that's really picked. Then the next small piece takes the square, until it is.
 
 ## Goals that need care
 
