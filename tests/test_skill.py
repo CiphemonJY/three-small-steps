@@ -1,0 +1,176 @@
+import copy
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from datetime import date, timedelta
+from random import Random
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKILL = os.path.join(ROOT, "skills", "three-small-steps")
+SCRIPTS = os.path.join(SKILL, "scripts")
+sys.path[:0] = [SCRIPTS, ROOT]
+sys.dont_write_bytecode = True
+import build_zip  # noqa: E402
+import card  # noqa: E402
+import pick  # noqa: E402
+
+with open(os.path.join(ROOT, "examples", "run-my-first-5k.json"), encoding="utf-8") as f:
+    EXAMPLE = json.load(f)
+
+
+def run(script, *args):
+    return subprocess.run([sys.executable, "-B", os.path.join(SCRIPTS, script), *args], capture_output=True, text=True, encoding="utf-8")
+
+
+class Pick(unittest.TestCase):
+    def test_known_orders(self):  # worked out by hand from the rule, with made-up birthdays
+        for dob, want in [("2000-01-01", [7, 4, 1, 6, 3, 8, 5, 2]), ("1990-05-20", [6, 3, 8, 5, 2, 7, 4, 1])]:
+            self.assertEqual(pick.row_order(date.fromisoformat(dob)), want)
+
+    def test_a_full_run_for_every_birthday(self):
+        for b in range(60):
+            dob, done, days = date(1990, 1, 1) + timedelta(b), [], []
+            self.assertEqual(sorted(pick.row_order(dob)), list(range(1, 9)))
+            while len(done) < 64:
+                three = pick.next_three(dob, done)
+                self.assertEqual(len({r for r, _ in three}), len(three))
+                days.append(three)
+                done += three
+            self.assertEqual(len(days), 22)
+            self.assertEqual(len(set(done)), 64)
+            self.assertEqual({c for _, c in done[:8]}, {1})  # the key steps come first
+            columns = [c for _, c in done]
+            self.assertEqual(columns, sorted(columns))  # nothing before what it relies on
+
+    def test_nothing_is_skipped_after_a_break(self):
+        dob = date(1990, 5, 20)
+        first = pick.next_three(dob)
+        self.assertEqual(pick.next_three(dob, []), first)
+        self.assertIn(first[0], pick.next_three(dob, first[1:]))
+        self.assertEqual(pick.next_three(dob, [(r, c) for r in range(1, 9) for c in range(1, 9)]), [])
+
+    def test_whatever_a_step_relies_on_is_done_or_listed_above_it(self):
+        random = Random(1)
+        for b in range(60):
+            dob, done = date(1990, 1, 1) + timedelta(b), set()
+            avoided = set(random.sample([(r, c) for r in range(1, 9) for c in range(1, 9)], 6))
+            for _ in range(80):
+                three = pick.next_three(dob, done)
+                self.assertTrue(three)
+                for i, (_, column) in enumerate(three):
+                    earlier = {(r, c) for r in range(1, 9) for c in range(1, column)}
+                    self.assertLessEqual(earlier - done, set(three[:i]))
+                done |= {s for s in three if s not in avoided and random.random() < 0.6}
+
+    def test_race_day_is_marked_before_race_day(self):
+        dob, done, words = date(1990, 5, 20), [], []
+        while len(done) < 64:
+            done += pick.next_three(dob, done)
+        words = [EXAMPLE["steps"][r - 1][c - 1] for r, c in done]
+        for early, late in [("Pick a 5K race", "Sign up for the race"), ("Sign up for the race", "Mark race day"), ("Mark race day", "Pack your race bag")]:
+            self.assertLess(words.index(early), words.index(late))
+        self.assertEqual(words[:3], EXAMPLE["today"])
+
+    def test_command(self):
+        a = run("pick.py", "--dob", "1990-05-20")
+        self.assertEqual([x["square"] for x in json.loads(a.stdout)["next"]], ["6.1", "3.1", "8.1"])
+        a = run("pick.py", "--dob", "1990-05-20", "--done", "6.1, 3.1")
+        self.assertEqual([x["square"] for x in json.loads(a.stdout)["next"]], ["8.1", "5.1", "2.1"])
+
+    def test_bad_input_says_what_to_fix(self):
+        for args in [[], ["--dob", "1990-02-30"], ["--dob", "05/20/1990"], ["--dob", "1890-01-01"], ["--dob"],
+                     ["--dob", "2099-01-01"], ["--dob", "1990-05-20", "--done", "9.1"], ["--name", "x"]]:
+            r = run("pick.py", *args)
+            self.assertEqual(r.returncode, 1, args)
+            self.assertTrue(json.loads(r.stderr)["error"], args)
+
+
+class Card(unittest.TestCase):
+    def test_draws_both_shapes(self):
+        self.assertEqual(card.draw(EXAMPLE).size, (2160, 2700))
+        self.assertEqual(card.draw(EXAMPLE, "story").size, (2160, 3840))
+
+    def test_todays_three_are_marked(self):
+        plain = card.draw({**EXAMPLE, "today": []})
+        self.assertNotEqual(plain.tobytes(), card.draw(EXAMPLE).tobytes())
+
+    def test_example_picture_is_current(self):
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, "examples", "run-my-first-5k.png")) as im:
+            self.assertEqual(im.size, card.draw(EXAMPLE).size)
+
+    def test_the_footer_always_fits(self):
+        paper = (245, 241, 233)
+        for goal in ["Run", "Feel good and finish one thing", "Save money for a new house",
+                     "Finally finish writing the novel I started ten years ago and send it"]:
+            for shape in card.SHAPES:
+                im = card.draw({**EXAMPLE, "goal": goal}, shape)
+                bottom = im.crop((0, im.height - 50, im.width, im.height))
+                self.assertEqual(bottom.getcolors(), [(im.width * 50, paper)], (goal, shape))
+
+    def test_words_break_only_where_they_should(self):
+        from PIL import ImageFont
+        font = ImageFont.truetype(io.BytesIO(card.built_in("bold")), 50)
+        self.assertEqual(card.wrap("Pack tomorrow\u2019s lunch", font, 212), ["Pack", "tomorrow\u2019s", "lunch"])
+        self.assertGreater(len(card.wrap("\u5341\u5206\u3060\u3051\u6b69\u304f", font, 100)), 1)
+
+    def test_accents_and_curly_quotes(self):
+        c = copy.deepcopy(EXAMPLE)
+        c["goal"] = "Apprendre à cuisiner"
+        c["steps"][0][0] = "Goûte un thé"
+        card.draw(c)
+
+    def test_bad_cards_say_what_to_fix(self):
+        def broken(change):
+            c = copy.deepcopy(EXAMPLE)
+            change(c)
+            return c
+        for change, words in [
+            (lambda c: c.pop("goal"), "goal"),
+            (lambda c: c["steps"].pop(), "8 rows"),
+            (lambda c: c["steps"][2].pop(), "Row 3"),
+            (lambda c: c["steps"][0].__setitem__(0, "Pick a 5K race"), "twice"),
+            (lambda c: c["steps"][0].__setitem__(0, "Congratulate extraordinarily uncharacteristic people"), "Too long"),
+            (lambda c: c.__setitem__("goal", "Run \U0001f3c3 fast"), "emoji"),
+            (lambda c: c.__setitem__("goal", "word " * 80), "goal is too long"),
+            (lambda c: c.__setitem__("today", ["Not on the card"]), "same words"),
+        ]:
+            with self.assertRaisesRegex(ValueError, words):
+                card.draw(broken(change))
+
+    def test_command(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, out = os.path.join(d, "card.json"), os.path.join(d, "card.png")
+            with open(src, "w", encoding="utf-8") as f:
+                json.dump(EXAMPLE, f)
+            r = run("card.py", src, out)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertLess(os.path.getsize(out), 1_000_000)
+            for args in [[src, os.path.join(d, "card.txt")], [os.path.join(d, "none.json"), out], [src]]:
+                r = run("card.py", *args)
+                self.assertEqual(r.returncode, 1)
+                self.assertTrue(json.loads(r.stderr)["error"])
+
+
+class Package(unittest.TestCase):
+    def test_zip_is_current_and_shaped_for_upload(self):
+        with open(os.path.join(ROOT, "three-small-steps.zip"), "rb") as f, zipfile.ZipFile(f) as z:
+            with zipfile.ZipFile(io.BytesIO(build_zip.build())) as want:
+                self.assertEqual({n: z.read(n) for n in z.namelist()}, {n: want.read(n) for n in want.namelist()}, "run python3 build_zip.py")
+            self.assertIn("three-small-steps/SKILL.md", z.namelist())
+
+    def test_front_matter_is_within_the_upload_limits(self):
+        with open(os.path.join(SKILL, "SKILL.md"), encoding="utf-8") as f:
+            head = f.read().split("---")[1]
+        self.assertEqual(re.search(r"^name: (.+)$", head, re.M).group(1), "three-small-steps")
+        self.assertLess(len(re.search(r"^description: (.+)$", head, re.M).group(1)), 1024)
+
+
+if __name__ == "__main__":
+    unittest.main()
