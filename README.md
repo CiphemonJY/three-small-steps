@@ -24,7 +24,7 @@ Never used AI much? Start here. Open any AI chat app, such as Claude, ChatGPT or
 ```
 My goal: run my first 5K
 
-First, tell me in two lines what you already know about me that could help, so I can correct it. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
+First, tell me in two lines what you already know about me that could help, so I can correct it, and wait for my answer. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
 
 Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is small enough for an ordinary day, and sounds like something I'd be glad to do. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
 
@@ -71,8 +71,8 @@ npx skills add CiphemonJY/three-small-steps
 > **You:** May 20, 1990
 >
 > **AI:** Your goal: Meet someone. Here are your three for today.
-> 1. Pick a night to go out
-> 2. Say hi to someone new
+> 1. Pick a day off to go out
+> 2. Say hi in one small group
 > 3. Take yourself somewhere fun
 >
 > If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
