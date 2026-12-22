@@ -96,7 +96,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
    - Finish the sentence "This helps with the goal because..." If it takes a stretch, replace the step.
    - Read the card column by column. If a step comes too late to be useful, or before something it needs, move it. For each step, ask what has to be true first, like a date being set or an amount being known, and check that an earlier column does it.
 
-2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `order` is the one `pick.py` printed. `color` is `moss`, `clay`, `blue`, `plum`, `ochre` or `ink`: use the one they name, or pick one that suits the goal.
+2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `order` is the one `pick.py` printed. `color` is `green`, `clay`, `blue`, `plum`, `gold` or `charcoal`: use the one they name, or pick one that suits the goal.
 
    ```json
    {

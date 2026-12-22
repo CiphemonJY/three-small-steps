@@ -5,7 +5,7 @@
     python3 card.py goal-card.png goal-card.png --done "6.1"     yesterday's card, with more done
     python3 card.py goal-card.png                                what's on a card, as text
 
-card.json: {"goal": "...", "color": "moss", "order": [the 8 rows in order, from pick.py], "steps": [8 rows of 8 short steps]}
+card.json: {"goal": "...", "color": "green", "order": [the 8 rows in order, from pick.py], "steps": [8 rows of 8 short steps]}
 Finished squares are filled in and the next three are outlined. The picture file also holds the words
 on the card, so the next one can be made from it. With --private it holds and shows no words.
 Needs Pillow. No network. The font is Zen Kaku Gothic New (SIL Open Font License, see font_license.txt).
@@ -24,12 +24,12 @@ from pick import next_in_order  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 INK, SOFT, WHITE = "#2c2a26", "#655f55", "#ffffff"
 COLORS = {  # paper, the next three, lines, finished squares
-    "moss": ("#f5f1e9", "#e7dfd0", "#d3cabb", "#56614a"),
-    "clay": ("#f7f0ea", "#ecdccf", "#dccabb", "#95523c"),
-    "blue": ("#f0f2f3", "#d9e1e6", "#c5cfd5", "#46617a"),
-    "plum": ("#f5f0f2", "#e6dae0", "#d5c6ce", "#73506a"),
-    "ochre": ("#f7f2e4", "#ecdfbe", "#d9cca9", "#80621f"),
-    "ink": ("#f3f2ef", "#dfddd7", "#cbc8c1", "#44423e"),
+    "green": ("#f5f1e9", "#e7dfd0", "#d3cabb", "#56614a"),
+    "clay": ("#f7efe8", "#eddccf", "#dcc8b9", "#8a4f3d"),
+    "blue": ("#f0f2f1", "#d9e1e5", "#c4ced3", "#46607a"),
+    "plum": ("#f5eff0", "#e6d9de", "#d5c5cb", "#6e4a60"),
+    "gold": ("#f8f2e2", "#ede0bf", "#dccfab", "#7d5f1a"),
+    "charcoal": ("#f2f0ec", "#dfdbd4", "#cbc6be", "#45423d"),
 }
 ADDRESS = "github.com/CiphemonJY/three-small-steps"
 DATA = "three-small-steps"  # the name of the note inside the picture file
@@ -136,7 +136,7 @@ def check(card):
     if not isinstance(card.get("done", []), list):
         raise ValueError('"done" is a list of finished steps')
     done = {square(rows, x) for x in card.get("done", [])}
-    color = card.get("color", "moss")
+    color = card.get("color", "green")
     if not isinstance(color, str) or color not in COLORS:
         raise ValueError(f'"color" is one of: {", ".join(COLORS)}')
     return {"goal": tidy(card["goal"]), "color": color, "order": [int(x) for x in order], "steps": rows,
