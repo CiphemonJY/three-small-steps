@@ -1,9 +1,0 @@
-{
-  "name": "three-small-steps",
-  "version": "0.1.0",
-  "private": true,
-  "description": "An agent skill that turns a goal or New Year's resolution into three small steps for today.",
-  "license": "MIT",
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test tests/*.test.js" }
-}

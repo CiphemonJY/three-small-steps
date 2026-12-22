@@ -1,0 +1,14 @@
+{
+  "goal": "Run my first 5K",
+  "today": ["Lay out your clothes", "Run a bit, walk a bit", "Read for fun"],
+  "steps": [
+    ["Walk ten minutes", "Stretch your calves", "Drink some water", "Try ten squats", "Eat a good breakfast", "Balance on one foot", "Roll your ankles", "Cook a warm dinner"],
+    ["Invite a friend", "Thank a friend", "Walk with someone", "Look up a run club", "Call someone you like", "Walk a dog", "Meet for coffee", "Cheer on a runner"],
+    ["Jog for two songs", "Run to a big tree", "Take an easy loop", "Run one slow mile", "Run a bit, walk a bit", "Jog down a new street", "Run up a small hill", "Jog past a park"],
+    ["Say your goal out loud", "Share a running song", "Ask for one tip", "Tell someone at work", "Show off your shoes", "Ask for company", "Swap a playlist", "Tell your family"],
+    ["Pick a race", "Time one mile", "Map a short route", "Write down one run", "Check the race date", "Write down a win", "Choose a treat", "Finish one chore"],
+    ["Lay out your clothes", "Pick a time to run", "Put shoes by the door", "Plan for a rainy day", "Skip one episode", "Choose a rest day", "Charge your earbuds", "Say no to one thing"],
+    ["Learn one warm-up", "Read a 5K plan", "Watch a form video", "Read a runner's story", "Learn to go slower", "Ask about shoes", "Try a new lacing", "Note what felt good"],
+    ["Go to bed early", "Take a warm bath", "Put your feet up", "Sit in the sun", "Read for fun", "Take a short nap", "Play a favorite song", "Do nothing for a bit"]
+  ]
+}
