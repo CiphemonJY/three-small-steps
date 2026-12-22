@@ -1,6 +1,6 @@
 ---
 name: three-small-steps
-description: Turns a goal or New Year's resolution into a goal card, a picture of 64 small steps to save and share, and gives three of them to start with today. Makes any step smaller when it's too big. Use when the user names a goal or resolution, asks for a goal card, has too much to do and wants a starting point, or asks "what are my three today". Not for being stuck on code or a technical problem.
+description: Turns a goal or New Year's resolution into a goal card, a picture of 64 small steps to save and share, and gives three of them to start with today. Fills the card in as steps get done, and makes any step smaller when it's too big. Use when the user names a goal or resolution, asks for a goal card, says what they finished or "update my card", sends a picture of a goal card, has too much to do and wants a starting point, or asks "what are my three today". Not for being stuck on code or a technical problem.
 ---
 
 # Three Small Steps
@@ -33,7 +33,7 @@ Then run the script:
 python3 SKILL_DIR/scripts/pick.py --dob 1990-05-20
 ```
 
-It prints the next three squares, in order. Square 6.1 is row 6, column 1. Write one step for each, as in [Writing the steps](#writing-the-steps), show them, and offer the card:
+It prints the order of the rows, and the next three squares. Square 6.1 is row 6, column 1. Write one step for each, as in [Writing the steps](#writing-the-steps), show them, and offer the card:
 
 > Your goal: Meet someone. Here are your three for today.
 > 1. Pick a night to go out
@@ -44,7 +44,7 @@ It prints the next three squares, in order. Square 6.1 is row 6, column 1. Write
 
 If they asked for a card in the first place, don't ask again. Show the three, then make it.
 
-**When they've done some**, or come back another day in this chat, run the script with every square they have finished so far, `--done "6.1 3.1"`, and show the next three. Unfinished ones simply come round again. Don't remark on it, until the same step has come up three times, or fewer than three come back because it's holding up the rest. Then ask once: "Too big, wrong time, or doesn't matter to you?" Make it smaller, or write a better one for that square. If none come back, all 64 are done. Celebrate, and ask what's next.
+**When they've done some**, or come back another day, show the next three. With a card, see [Every day after that](#every-day-after-that). Without one, run `pick.py` again with every square they have finished so far, `--done "6.1 3.1"`. Unfinished ones simply come round again. Don't remark on it, until the same step has come up three times, or fewer than three come back because it's holding up the rest. Then ask once: "Too big, wrong time, or doesn't matter to you?" Make it smaller, or write a better one for that square. If none come back, all 64 are done. Celebrate, and ask what's next.
 
 **If they want different ones**, say yes, one at a time: "Sure. Which one isn't for you?" Then write another step for the same square. Staying in the same three squares is what keeps people from always picking the easy one, and you can say so if they ask.
 
@@ -95,12 +95,12 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
    - Finish the sentence "This helps with the goal because..." If it takes a stretch, replace the step.
    - Read the card column by column. If a step comes too late to be useful, or before something it needs, move it. For each step, ask what has to be true first, like a date being set or an amount being known, and check that an earlier column does it.
 
-2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `today` is the three from the script.
+2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `order` is the one `pick.py` printed.
 
    ```json
    {
      "goal": "Meet someone",
-     "today": ["Pick a night to go out", "Say hi to someone new", "Take yourself somewhere fun"],
+     "order": [6, 3, 8, 5, 2, 7, 4, 1],
      "steps": [["Take a walk where people are", "... 8 in all"], ["... 8 rows in all"]]
    }
    ```
@@ -113,7 +113,25 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
    If it says a step is too long, shorten that step. If Pillow is missing and you can't install it, or you can't run code or hand over a file here, say so plainly: "I can't make a picture here, so here's your card to copy." Then show the 64 steps as a table of 8 rows.
 
-4. **Look at the picture**, if you can, then give it to them as a file they can save. Say one line: "Here's your goal card. Color in a square whenever you finish one." If a step changes later in the chat, don't redraw by yourself. When they want a new picture, change `card.json`, set `today` to the current three, and draw it again.
+4. **Look at the picture**, if you can, then give it to them as a file they can save. Say two short lines: "Here's your goal card. Save it. When you finish something, send it back and tell me what you did, and I'll fill it in."
+
+## Every day after that
+
+They say one sentence, like "I ran with a friend and picked a race. Update my card."
+
+1. **Find the card**: the picture they sent, or the last one from this chat. If there's neither, ask for it: "Send me your last card, and I'll fill it in." You don't need their goal or birthday again. `python3 SKILL_DIR/scripts/card.py goal-card.png` prints what's on it.
+
+2. **Fill it in.** Match what they said to the steps. If you aren't sure which one they mean, ask. Mark only what they say they did.
+
+   ```
+   python3 SKILL_DIR/scripts/card.py goal-card.png goal-card.png --done "Pick a 5K race" --done "2.3"
+   ```
+
+   Change a step's words with `--change "6.1=New words"`, and take back a mistake with `--undo "2.3"`. If the script says the picture has no words stored in it, read the squares from the picture: the words, which are green, and which are outlined. Tell them what you read, ask for their birthday to get `order` from `pick.py`, and write `card.json` again with `"done": ["6.1", "3.1"]`.
+
+3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took.
+
+**If they want to share it**, add `--shape story` for a story. If the goal is private, `--private` draws the same card with every word hidden. Give that one another name, like `goal-card-private.png`, and tell them to keep the one with the words for next time. Never post it for them.
 
 ## Putting steps on a calendar
 
@@ -124,7 +142,7 @@ Only when they ask, and only if you can reach their calendar. Otherwise give the
 - **Fit the day.** On a day they already work on the goal, choose steps that go with it. On a rest day, choose rest or something light. Three a day at most, and leave some days empty.
 - **Show the dates first and wait for a yes.** Add only the steps they agreed to, and never move or change anything else on the calendar.
 - **Plan two weeks at a time**, then offer the next two.
-- **Agreed dates win.** When they ask for today's three, give the steps on today's date, even if that's one or two. If nothing is on it, run the script. Count dated steps as done only when they say so. If one was missed, offer it a new date.
+- **Agreed dates win.** When they ask for today's three, give the steps on today's date, even if that's one or two. If today was left empty, say so, and offer the next dated step in case they'd like it now. Run the script only when no dated steps are left. Count dated steps as done only when they say so. If one was missed, offer it a new date.
 - Don't point out which steps are key unless they ask.
 
 ## When a step is too big

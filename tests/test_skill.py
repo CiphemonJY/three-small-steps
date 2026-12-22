@@ -75,7 +75,7 @@ class Pick(unittest.TestCase):
         words = [EXAMPLE["steps"][r - 1][c - 1] for r, c in done]
         for early, late in [("Pick a 5K race", "Sign up for the race"), ("Sign up for the race", "Mark race day"), ("Mark race day", "Pack your race bag")]:
             self.assertLess(words.index(early), words.index(late))
-        self.assertEqual(words[:3], EXAMPLE["today"])
+        self.assertEqual(EXAMPLE["order"], pick.row_order(dob))
 
     def test_command(self):
         a = run("pick.py", "--dob", "1990-05-20")
@@ -96,9 +96,39 @@ class Card(unittest.TestCase):
         self.assertEqual(card.draw(EXAMPLE).size, (2160, 2700))
         self.assertEqual(card.draw(EXAMPLE, "story").size, (2160, 3840))
 
-    def test_todays_three_are_marked(self):
-        plain = card.draw({**EXAMPLE, "today": []})
-        self.assertNotEqual(plain.tobytes(), card.draw(EXAMPLE).tobytes())
+    def test_finished_squares_are_green_and_the_next_three_outlined(self):
+        green, oat = (86, 97, 74), (231, 223, 208)
+        for done in [[], ["6.1"], ["6.1", "3.1", "8.1", "5.1"]]:
+            im = card.draw({**EXAMPLE, "done": done}, private=True)
+            grid = [[im.getpixel((2 * (40 + c * 125 + 20), 2 * (44 + 54 + 102 + 34 + r * 120 + 60))) for c in range(8)] for r in range(8)]
+            found = {color: {(r + 1, c + 1) for r in range(8) for c in range(8) if grid[r][c] == color} for color in (green, oat)}
+            self.assertEqual(found[green], {(int(d[0]), int(d[2])) for d in done})
+            self.assertEqual(found[oat], set(pick.next_in_order(EXAMPLE["order"], found[green])))
+
+    def test_a_card_picks_up_from_yesterdays_picture(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b, hidden = (os.path.join(d, n) for n in ("a.png", "b.png", "hidden.png"))
+            card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), a])
+            r = card.main([a, b, "--done", "choose your run days", "--done", "3.1", "--change", "8.1=Sit down for a minute"])
+            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (2, ["8.1", "5.1", "2.1"]))
+            r = card.main([b, b, "--undo", "3.1"])
+            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (1, ["3.1", "8.1", "5.1"]))
+            self.assertEqual(card.main([b])["steps"][7][0], "Sit down for a minute")
+            card.main([b, hidden, "--private"])
+            with open(hidden, "rb") as f:
+                data = f.read()
+            for word in (b"Run my first", b"Sit down", b"three-small-steps"):
+                self.assertNotIn(word, data)
+            with self.assertRaisesRegex(ValueError, "no words stored"):
+                card.main([hidden])
+            with self.assertRaisesRegex(ValueError, "another name"):
+                card.main([b, b, "--private"])
+            with self.assertRaisesRegex(ValueError, "not on the card"):
+                card.main([b, b, "--done", "Fly to the moon"])
+
+    def test_a_finished_card(self):
+        everything = [f"{r}.{c}" for r in range(1, 9) for c in range(1, 9)]
+        card.draw({**EXAMPLE, "done": everything})
 
     def test_example_picture_is_current(self):
         from PIL import Image
@@ -111,8 +141,8 @@ class Card(unittest.TestCase):
                      "Finally finish writing the novel I started ten years ago and send it"]:
             for shape in card.SHAPES:
                 im = card.draw({**EXAMPLE, "goal": goal}, shape)
-                bottom = im.crop((0, im.height - 50, im.width, im.height))
-                self.assertEqual(bottom.getcolors(), [(im.width * 50, paper)], (goal, shape))
+                bottom = im.crop((0, im.height - 30, im.width, im.height))
+                self.assertEqual(bottom.getcolors(), [(im.width * 30, paper)], (goal, shape))
 
     def test_words_break_only_where_they_should(self):
         from PIL import ImageFont
@@ -139,7 +169,8 @@ class Card(unittest.TestCase):
             (lambda c: c["steps"][0].__setitem__(0, "Congratulate extraordinarily uncharacteristic people"), "Too long"),
             (lambda c: c.__setitem__("goal", "Run \U0001f3c3 fast"), "emoji"),
             (lambda c: c.__setitem__("goal", "word " * 80), "goal is too long"),
-            (lambda c: c.__setitem__("today", ["Not on the card"]), "same words"),
+            (lambda c: c.__setitem__("done", ["Not on the card"]), "same words"),
+            (lambda c: c.__setitem__("order", [1, 2, 3]), "order"),
         ]:
             with self.assertRaisesRegex(ValueError, words):
                 card.draw(broken(change))
@@ -152,7 +183,7 @@ class Card(unittest.TestCase):
             r = run("card.py", src, out)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertLess(os.path.getsize(out), 1_000_000)
-            for args in [[src, os.path.join(d, "card.txt")], [os.path.join(d, "none.json"), out], [src]]:
+            for args in [[src, os.path.join(d, "card.txt")], [os.path.join(d, "none.json"), out], []]:
                 r = run("card.py", *args)
                 self.assertEqual(r.returncode, 1)
                 self.assertTrue(json.loads(r.stderr)["error"])

@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Draws a goal card: one goal, 64 small steps, as a picture to save and share.
 
-    python3 card.py card.json goal-card.png [--shape story]
+    python3 card.py card.json goal-card.png                      a new card
+    python3 card.py goal-card.png goal-card.png --done "6.1"     yesterday's card, with more done
+    python3 card.py goal-card.png                                what's on a card, as text
 
-card.json: {"goal": "...", "steps": [8 rows of 8 short steps], "today": [up to 3 of those steps]}
+card.json: {"goal": "...", "order": [the 8 rows in order, from pick.py], "steps": [8 rows of 8 short steps]}
+Finished squares are green and the next three are outlined. The picture file also holds the words
+on the card, so the next one can be made from it. With --private it holds and shows no words.
 Needs Pillow. No network. The font is Zen Kaku Gothic New (SIL Open Font License, see font_license.txt).
 """
 import argparse
@@ -11,13 +15,19 @@ import base64
 import io
 import json
 import os
+import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pick import next_in_order  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAPER, OAT, LINE, INK, SOFT, WHITE = "#f5f1e9", "#e7dfd0", "#d3cabb", "#2c2a26", "#655f55", "#ffffff"
+PAPER, OAT, LINE, INK, SOFT, MOSS, WHITE = "#f5f1e9", "#e7dfd0", "#d3cabb", "#2c2a26", "#655f55", "#56614a", "#ffffff"
+ADDRESS = "github.com/CiphemonJY/three-small-steps"
+DATA = "three-small-steps"  # the name of the note inside the picture file
 SCALE = 2  # drawn at twice the size, so it stays sharp when someone zooms in
 SHAPES = {
-    "post": dict(w=1080, h=1350, top=52, cell=120, goal=88, title=136),
+    "post": dict(w=1080, h=1350, top=44, cell=120, goal=88, title=128),
     "story": dict(w=1080, h=1920, top=270, cell=130, goal=96, title=210),
 }
 # Tried in turn when the words use letters the built-in font doesn't have.
@@ -107,28 +117,52 @@ def check(card):
     for i, row in enumerate(rows, 1):
         if not isinstance(row, list) or len(row) != 8 or not all(isinstance(s, str) and s.strip() for s in row):
             raise ValueError(f"Row {i} needs 8 steps, each with words in it")
-    tidy = lambda s: " ".join(s.replace("'", "\u2019").split())
     rows = [[tidy(s) for s in row] for row in rows]
     flat = [s for row in rows for s in row]
     twice = sorted({s for s in flat if [x.lower() for x in flat].count(s.lower()) > 1})
     if twice:
         raise ValueError(f"These steps are there twice: {', '.join(twice)}")
-    today = card.get("today", [])
-    if not isinstance(today, list) or len(today) > 3 or not all(isinstance(s, str) for s in today):
-        raise ValueError('"today" is a list of up to three of the steps')
-    today = [tidy(s) for s in today]
-    for s in today:
-        if s not in flat:
-            raise ValueError(f'"{s}" is in "today" but not in "steps". Use the same words')
-    return tidy(card["goal"]), rows, today
+    order = card.get("order")
+    if not isinstance(order, list) or sorted(map(str, order)) != list("12345678"):
+        raise ValueError('"order" needs the 8 row numbers that pick.py prints')
+    done = {square(rows, x) for x in card.get("done", [])}
+    return {"goal": tidy(card["goal"]), "order": [int(x) for x in order], "steps": rows,
+            "done": sorted(f"{r}.{c}" for r, c in done)}
 
 
-def draw(card, shape="post"):
+def tidy(text):
+    return " ".join(text.replace("'", "\u2019").split())
+
+
+def square(rows, name):
+    """(row, column) from "6.1" or from the words of a step."""
+    if re.fullmatch(r"[1-8]\.[1-8]", str(name).strip()):
+        return int(str(name).strip()[0]), int(str(name).strip()[2])
+    for r, row in enumerate(rows, 1):
+        for c, words in enumerate(row, 1):
+            if words.lower() == tidy(str(name)).lower():
+                return r, c
+    raise ValueError(f'"{name}" is not on the card. Use the same words, or its square, like 6.1')
+
+
+def split(names):
+    return {(int(x[0]), int(x[2])) for x in names}
+
+
+def upcoming(card):
+    return next_in_order(card["order"], split(card["done"]))
+
+
+def draw(card, shape="post", private=False):
     try:
         from PIL import Image, ImageDraw
     except ImportError:
         raise ValueError("Pillow is not installed. Run: python3 -m pip install pillow") from None
-    goal, rows, today = check(card)
+    card = check(card)
+    goal, rows = card["goal"], card["steps"]
+    done, coming = split(card["done"]), upcoming(card)
+    if private:
+        goal, rows = "my goal", [[""] * 8] * 8
     fonts = Fonts(goal + "".join(s for row in rows for s in row))
     s = SHAPES[shape]
     margin, cell_h = 40, s["cell"]
@@ -144,6 +178,8 @@ def draw(card, shape="post"):
 
     y = s["top"]
     write(margin, y, "64 small steps to", fonts.get(38, "regular", False), SOFT)
+    if done:
+        write(s["w"] - margin, y, f"{len(done)} of 64", fonts.get(38, "bold", False), INK, "ra")
     y += 54
     title = fit(fonts, goal, s["w"] - 2 * margin, s["title"], s["goal"], 38)
     if not title:
@@ -158,9 +194,12 @@ def draw(card, shape="post"):
     for r, row in enumerate(rows):
         for c, text in enumerate(row):
             x, top = margin + c * cell_w, y + r * cell_h
-            box(x, top, cell_w, cell_h, OAT if text in today else WHITE, LINE, 2)
-            if text in today:
+            here = (r + 1, c + 1)
+            box(x, top, cell_w, cell_h, MOSS if here in done else OAT if here in coming else WHITE, LINE, 2)
+            if here in coming:
                 marked.append((x, top))
+            if private:
+                continue
             words = fit(fonts, text, cell_w - 14, cell_h - 12, 25, 17)
             if not words:
                 too_long.append(text)
@@ -170,18 +209,21 @@ def draw(card, shape="post"):
             capital = -font.getbbox("H", anchor="ls")[1] / SCALE
             line_y = top + (cell_h - capital - step * (len(lines) - 1)) / 2 + capital
             for line in lines:
-                write(x + cell_w / 2, line_y, line, font, INK, "ms")
+                write(x + cell_w / 2, line_y, line, font, WHITE if here in done else INK, "ms")
                 line_y += step
     if too_long:
         raise ValueError(f"Too long to read on a phone, use fewer or shorter words: {'; '.join(too_long)}")
     for x, top in marked:
         box(x - 2, top - 2, cell_w + 4, cell_h + 4, None, INK, 7)
 
-    y += 8 * cell_h + 30
+    y += 8 * cell_h + 22
     if marked:
         box(margin, y + 6, 34, 34, OAT, INK, 5)
-        write(margin + 48, y, "Start here", fonts.get(32, "regular", False), INK)
+        write(margin + 48, y, ("Next up" if done else "Start here"), fonts.get(32, "regular", False), INK)
+    elif len(done) == 64:
+        write(margin, y, "All done", fonts.get(32, "bold", False), INK)
     write(s["w"] - margin, y, "Three Small Steps", fonts.get(32, "bold", False), INK, "ra")
+    write(s["w"] - margin, y + 43, ADDRESS, fonts.get(22, "regular", False), SOFT, "ra")
     return im
 
 
@@ -190,30 +232,68 @@ class Parser(argparse.ArgumentParser):
         raise ValueError(message)
 
 
+def load(path):
+    """A card from a JSON file, or from a picture this script made."""
+    try:
+        if not path.lower().endswith(".png"):
+            with open(path, encoding="utf-8-sig") as f:
+                return json.load(f)
+        from PIL import Image
+        with Image.open(path) as im:
+            note = im.info.get(DATA)
+    except ImportError:
+        raise ValueError("Pillow is not installed. Run: python3 -m pip install pillow") from None
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise ValueError(f"Could not read {path}: {e}") from None
+    if not note:
+        raise ValueError(f"{path} has no words stored in it, as with a screenshot, a picture that went through another app, or one with "
+                         "the words hidden. Read the squares from the picture, or ask for the card with the words, and write card.json again")
+    return json.loads(note)
+
+
 def main(argv):
     p = Parser(description="Draws a goal card")
-    p.add_argument("card", help="the JSON file with the goal and 64 steps")
-    p.add_argument("out", help="the picture to write, ending in .png")
+    p.add_argument("card", help="the JSON file with the goal and 64 steps, or a card picture made earlier")
+    p.add_argument("out", nargs="?", help="the picture to write, ending in .png. Without it, prints what's on the card")
+    p.add_argument("--done", action="append", default=[], metavar="STEP", help="a finished step, by its words or square, like 6.1. Repeat for more")
+    p.add_argument("--undo", action="append", default=[], metavar="STEP", help="a step that isn't finished after all")
+    p.add_argument("--change", action="append", default=[], metavar="6.1=WORDS", help="new words for a square")
+    p.add_argument("--private", action="store_true", help="hide the goal and the words")
     p.add_argument("--shape", choices=list(SHAPES), default="post", help="post (4:5, the default) or story (9:16)")
     o = p.parse_args(argv)
-    if not o.out.lower().endswith(".png"):
+    if o.out and not o.out.lower().endswith(".png"):
         raise ValueError("The picture's name must end in .png")
+    if o.private and o.out and os.path.abspath(o.out) == os.path.abspath(o.card):
+        raise ValueError("Give the private picture another name. It has no words in it, so it can't replace the card")
+    card = check(load(o.card))
+    done = split(card["done"]) | {square(card["steps"], x) for x in o.done}
+    done -= {square(card["steps"], x) for x in o.undo}
+    for change in o.change:
+        name, _, words = change.partition("=")
+        if not words.strip():
+            raise ValueError('--change is written like "6.1=New words"')
+        r, c = square(card["steps"], name)
+        card["steps"][r - 1][c - 1] = words
+    card = check({**card, "done": [f"{r}.{c}" for r, c in done]})
+    result = {"goal": card["goal"], "done": len(done),
+              "next": [{"square": f"{r}.{c}", "step": card["steps"][r - 1][c - 1]} for r, c in upcoming(card)]}
+    if not o.out:
+        return {**result, "finished": card["done"], "steps": card["steps"]}
+    im = draw(card, o.shape, o.private)
+    from PIL.PngImagePlugin import PngInfo
+    note = PngInfo()
+    if not o.private:
+        note.add_text(DATA, json.dumps(card))
     try:
-        with open(o.card, encoding="utf-8-sig") as f:
-            card = json.load(f)
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
-        raise ValueError(f"Could not read {o.card}: {e}") from None
-    im = draw(card, o.shape)
-    try:
-        im.quantize(64, dither=0).save(o.out)
+        im.quantize(64, dither=0).save(o.out, pnginfo=note)
     except OSError as e:
         raise ValueError(f"Could not save {o.out}: {e}") from None
-    return {"picture": os.path.abspath(o.out), "size": list(im.size)}
+    return {"picture": os.path.abspath(o.out), **result}
 
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(main(sys.argv[1:]), indent=2))
+        print(json.dumps(main(sys.argv[1:]), indent=2, ensure_ascii=False))
     except ValueError as e:
         print(json.dumps({"error": str(e)}, ensure_ascii=False), file=sys.stderr)
         sys.exit(1)

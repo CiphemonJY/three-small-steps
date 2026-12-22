@@ -1,6 +1,6 @@
 {
   "goal": "Run my first 5K",
-  "today": ["Choose your run days", "Run a bit, walk a bit", "Take a rest day"],
+  "order": [6, 3, 8, 5, 2, 7, 4, 1],
   "steps": [
     ["Walk for ten minutes", "Stretch your calves", "Drink water, then run", "Do ten squats", "Warm up your ankles", "Do ten lunges", "Have a snack, then run", "Try your race breakfast"],
     ["Ask a runner for a tip", "Invite a friend to run", "Run with a friend", "Find a run club", "Jog with a neighbor", "Thank your run buddy", "Invite friends to cheer", "Plan a post-race brunch"],

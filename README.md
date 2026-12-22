@@ -8,7 +8,7 @@
 
 Big goals and New Year's resolutions are easy to set and hard to start. So tell your AI the goal, and it cuts it into 64 small steps. Finishing them is how you get there.
 
-- **You get your own goal card** as a picture to save, share or print. Color in a square whenever you finish one.
+- **You get your own goal card** as a picture to save, share or print. It fills in as you go.
 - **You only do three a day.** The other 61 can wait.
 - **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it. If your AI is connected to your calendar, ask it to find days for them.
 - **It fits you.** Your AI uses what it already knows about you, or asks a couple of short questions.
@@ -54,6 +54,23 @@ For Claude Code and other coding agents:
 npx skills add CiphemonJY/three-small-steps
 ```
 
+## Every day after that
+
+Send your AI your last card and one sentence:
+
+> I picked a race and ran with a friend. Update my card.
+
+You get today's card back, with those squares filled in and the next three outlined.
+
+<p align="center">
+  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are green and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day.">
+</p>
+
+- **Keep the newest picture.** The skill saves nothing, so your card is the memory. If you're still in the same chat, you don't even need to send it.
+- **Use the original file.** Screenshots and pictures saved from social media usually work too, but your AI has to read them by eye, so check the squares.
+- **Sharing it?** Ask for it "as a story", or "with the words hidden" if your goal is private.
+- **It counts squares, not days.** Miss a week and nothing on the card changes.
+
 ## What it's like
 
 > **You:** I want to meet someone this year.
@@ -88,7 +105,7 @@ You can use AI this way for almost anything, not just goals.
 
 ## The board
 
-The card and the three steps start fresh in every new chat. A Notion board that remembers you is on its way, with boxes to tick and a calendar. It will be a paid extra, and the link will be here when it's ready. Everything on this page is free and works without it.
+Here, your card is only as up to date as the last picture you kept. A Notion board that remembers for you is on its way, with boxes to tick and a calendar. It will be a paid extra, and the link will be here when it's ready. Everything on this page is free and works without it.
 
 ## How does it choose?
 
@@ -104,7 +121,7 @@ The three are picked by code, not by the AI: same birthday, same order. If you m
 ## Good to know
 
 - This is a nudge, not a prediction. It won't tell you anything about your health, money or future.
-- The skill sends nothing anywhere and keeps only what you ask for: the picture, drawn from a temporary file of your steps, or dates on your own calendar. Your birthday isn't on it. Your AI app sees what you type under its own privacy terms.
+- The skill sends nothing anywhere and keeps only what you ask for: the picture, drawn from a temporary file of your steps, or dates on your own calendar. The picture file also holds the words on the card and the order of its rows, so your AI can pick up from it. Your birthday isn't in it, and a card with the words hidden holds no words at all. Your AI app sees what you type under its own privacy terms.
 - The card's built-in font covers English and Western European languages. Others depend on the fonts where your AI runs.
 
 ## For developers

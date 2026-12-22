@@ -38,10 +38,14 @@ def row_order(dob):
 
 
 def next_three(dob, done=()):
-    """Up to three (row, column) squares."""
+    return next_in_order(row_order(dob), done)
+
+
+def next_in_order(order, done=()):
+    """Up to three (row, column) squares, for rows in this order."""
     done = set(done)
     waiting = []
-    for place, row in enumerate(row_order(dob)):
+    for place, row in enumerate(order):
         column = next((c for c in range(1, 9) if (row, c) not in done), None)
         if column:
             waiting.append((column, place, row))
@@ -79,8 +83,9 @@ def main(argv):
     p.add_argument("--dob", required=True, help="birthday, YYYY-MM-DD")
     p.add_argument("--done", default="", help='finished squares, like "1.1 3.1 5.1"')
     o = p.parse_args(argv)
-    three = next_three(read_birthday(o.dob), read_done(o.done))
-    return {"next": [{"square": f"{r}.{c}", "area": AREAS[r - 1][0], "about": AREAS[r - 1][1]} for r, c in three]}
+    order = row_order(read_birthday(o.dob))
+    three = next_in_order(order, read_done(o.done))
+    return {"order": order, "next": [{"square": f"{r}.{c}", "area": AREAS[r - 1][0], "about": AREAS[r - 1][1]} for r, c in three]}
 
 
 if __name__ == "__main__":
