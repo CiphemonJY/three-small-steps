@@ -11,7 +11,7 @@ A goal is easy to set and hard to start. This cuts it into 64 small steps, the m
 
 - **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply to about six short lines, not counting the three steps. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
 - Keep nothing for later except what they ask for: the card picture, or dates on their own calendar. The birthday goes to `pick.py` and nowhere else, never on the card.
-- Never choose the three yourself. Run the script. If a script prints an `error`, fix what it says and run it again.
+- Never choose the three yourself. Run the script, unless they've agreed [dates on a calendar](#putting-steps-on-a-calendar). If a script prints an `error`, fix what it says and run it again.
 - It is a nudge, not a prediction. Never promise a result, and make no claims about health, money, relationships or fate.
 - "Key steps come first, and your birthday sets the order of the rest" is enough explanation. If they ask how, tell the truth: it uses their birth day's place in the 60-day cycle of the Chinese calendar, the one used for BaZi birth charts. It's superstition, and the code only uses it to choose.
 
@@ -120,9 +120,11 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 Only when they ask, and only if you can reach their calendar. Otherwise give them the list of dates to copy.
 
 - **Keep the order.** A step never lands before one it relies on, and never after it stops being useful.
-- **Give key steps the best places.** They get the earliest dates and the days with the most room. The rest fit around them.
+- **Give key steps the best places.** All of them go in the first week or so, before the rest. Within that week, give the ones that take the most effort the days with the most room.
 - **Fit the day.** On a day they already work on the goal, choose steps that go with it. On a rest day, choose rest or something light. Three a day at most, and leave some days empty.
 - **Show the dates first and wait for a yes.** Add only the steps they agreed to, and never move or change anything else on the calendar.
+- **Plan two weeks at a time**, then offer the next two.
+- **Agreed dates win.** When they ask for today's three, give the steps on today's date, even if that's one or two. If nothing is on it, run the script. Count dated steps as done only when they say so. If one was missed, offer it a new date.
 - Don't point out which steps are key unless they ask.
 
 ## When a step is too big
