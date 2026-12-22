@@ -3,14 +3,14 @@
 **Your goal as 64 small steps. Your AI writes them, puts the key ones first, and gives you three to start with today.**
 
 <p align="center">
-  <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K race and Pack your race bag. The first step in each row is marked as a key step. Three are outlined with the words Start here: Run a bit, walk a bit; Choose your run days; Take a rest day.">
+  <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K race and Pack your race bag. Three are outlined with the words Start here: Run a bit, walk a bit; Choose your run days; Take a rest day.">
 </p>
 
 Big goals and New Year's resolutions are easy to set and hard to start. So tell your AI the goal, and it cuts it into 64 small steps. Finishing them is how you get there.
 
 - **You get your own goal card** as a picture to save, share or print. Color in a square whenever you finish one.
 - **You only do three a day.** The other 61 can wait.
-- **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it.
+- **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it. If your AI is connected to your calendar, ask it to find days for them.
 - **It fits you.** Your AI uses what it already knows about you, or asks a couple of short questions.
 - **Too big? It gets smaller.** Say so, and your AI swaps that step for one that takes five minutes.
 - **It's free**, and it works for almost any goal.
@@ -104,7 +104,7 @@ The three are picked by code, not by the AI: same birthday, same order. If you m
 ## Good to know
 
 - This is a nudge, not a prediction. It won't tell you anything about your health, money or future.
-- The skill sends nothing anywhere and keeps only the picture you asked for, plus a temporary file of your steps to draw it from. Your birthday isn't on it. Your AI app sees what you type under its own privacy terms.
+- The skill sends nothing anywhere and keeps only what you ask for: the picture, drawn from a temporary file of your steps, or dates on your own calendar. Your birthday isn't on it. Your AI app sees what you type under its own privacy terms.
 - The card's built-in font covers English and Western European languages. Others depend on the fonts where your AI runs.
 
 ## For developers
