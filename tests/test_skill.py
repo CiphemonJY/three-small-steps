@@ -75,7 +75,7 @@ class Pick(unittest.TestCase):
         words = [EXAMPLE["steps"][r - 1][c - 1] for r, c in done]
         for early, late in [("Pick a 5K race", "Sign up for the race"), ("Sign up for the race", "Mark race day"), ("Mark race day", "Pack your race bag")]:
             self.assertLess(words.index(early), words.index(late))
-        self.assertEqual(words[:3], EXAMPLE["today"])
+        self.assertEqual(EXAMPLE["order"], pick.row_order(dob))
 
     def test_command(self):
         a = run("pick.py", "--dob", "1990-05-20")
@@ -96,9 +96,89 @@ class Card(unittest.TestCase):
         self.assertEqual(card.draw(EXAMPLE).size, (2160, 2700))
         self.assertEqual(card.draw(EXAMPLE, "story").size, (2160, 3840))
 
-    def test_todays_three_are_marked(self):
-        plain = card.draw({**EXAMPLE, "today": []})
-        self.assertNotEqual(plain.tobytes(), card.draw(EXAMPLE).tobytes())
+    def test_finished_squares_are_green_and_the_next_three_outlined(self):
+        green, oat = (86, 97, 74), (231, 223, 208)
+        for done in [[], ["6.1"], ["6.1", "3.1", "8.1", "5.1"]]:
+            im = card.draw({**EXAMPLE, "done": done}, private=True)
+            grid = [[im.getpixel((2 * (40 + c * 125 + 20), 2 * (44 + 54 + 102 + 34 + r * 120 + 60))) for c in range(8)] for r in range(8)]
+            found = {color: {(r + 1, c + 1) for r in range(8) for c in range(8) if grid[r][c] == color} for color in (green, oat)}
+            self.assertEqual(found[green], {(int(d[0]), int(d[2])) for d in done})
+            self.assertEqual(found[oat], set(pick.next_in_order(EXAMPLE["order"], found[green])))
+
+    def test_a_card_picks_up_from_yesterdays_picture(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b, hidden = (os.path.join(d, n) for n in ("a.png", "b.png", "hidden.png"))
+            card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), a])
+            r = card.main([a, b, "--done", "choose your run days", "--done", "3.1", "--change", "8.1=Sit down for a minute"])
+            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (2, ["8.1", "5.1", "2.1"]))
+            r = card.main([b, b, "--undo", "3.1"])
+            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (1, ["3.1", "8.1", "5.1"]))
+            self.assertEqual(card.main([b])["steps"][7][0], "Sit down for a minute")
+            card.main([b, hidden, "--private"])
+            with open(hidden, "rb") as f:
+                data = f.read()
+            for word in (b"Run my first", b"Sit down", b"three-small-steps"):
+                self.assertNotIn(word, data)
+            with self.assertRaisesRegex(ValueError, "no words stored"):
+                card.main([hidden])
+            with self.assertRaisesRegex(ValueError, "another name"):
+                card.main([b, b, "--private"])
+            with self.assertRaisesRegex(ValueError, "not on the card"):
+                card.main([b, b, "--done", "Fly to the moon"])
+
+    def test_every_color_is_readable_and_stays_with_the_card(self):
+        def light(color):
+            parts = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            r, g, b = [p / 12.92 if p <= 0.03928 else ((p + 0.055) / 1.055) ** 2.4 for p in parts]
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        def contrast(a, b):
+            low, high = sorted((light(a), light(b)))
+            return (high + 0.05) / (low + 0.05)
+        for paper, next_up, _, filled in card.COLORS.values():
+            for words, back in [(card.WHITE, filled), (card.INK, paper), (card.INK, next_up), (card.SOFT, paper)]:
+                self.assertGreater(contrast(words, back), 4.5)
+        with tempfile.TemporaryDirectory() as d:
+            a = os.path.join(d, "a.png")
+            card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), a, "--color", "clay"])
+            self.assertEqual(card.main([a, a, "--done", "6.1"])["color"], "clay")
+
+    def test_dated_steps_can_be_outlined_instead(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, src = os.path.join(d, "a.png"), os.path.join(ROOT, "examples", "run-my-first-5k.json")
+            self.assertEqual([n["square"] for n in card.main([src, a, "--next", "Pick a 5K race"])["next"]], ["5.1"])
+            self.assertEqual(card.main([src, a, "--next", "none"])["next"], [])
+
+    def test_converted_and_damaged_pictures_say_what_to_do(self):
+        with tempfile.TemporaryDirectory() as d:
+            photo, junk = os.path.join(d, "a.jpg"), os.path.join(d, "b.png")
+            card.draw(EXAMPLE).save(photo)
+            with self.assertRaisesRegex(ValueError, "no words stored"):
+                card.main([photo])
+            with open(junk, "wb") as f:
+                f.write(b"nothing here")
+            with self.assertRaisesRegex(ValueError, "neither"):
+                card.main([junk])
+            with self.assertRaisesRegex(ValueError, "Could not save"):
+                card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), os.path.join(d, "missing", "c.png")])
+
+    def test_a_private_picture_never_replaces_a_card(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, hidden = os.path.join(d, "a.png"), os.path.join(d, "hidden.png")
+            src = os.path.join(ROOT, "examples", "run-my-first-5k.json")
+            card.main([src, a])
+            for source in (src, a):
+                with self.assertRaisesRegex(ValueError, "another name"):
+                    card.main([source, a, "--private"])
+                card.main([source, hidden, "--private"])
+
+    def test_words_changed_and_finished_in_one_go(self):
+        got = card.update(card.check(EXAMPLE), done=["Sit down"], change=["8.1=Sit down"])
+        self.assertEqual((got["done"], got["steps"][7][0]), (["8.1"], "Sit down"))
+
+    def test_a_finished_card(self):
+        everything = [f"{r}.{c}" for r in range(1, 9) for c in range(1, 9)]
+        card.draw({**EXAMPLE, "done": everything})
 
     def test_example_picture_is_current(self):
         from PIL import Image
@@ -111,8 +191,8 @@ class Card(unittest.TestCase):
                      "Finally finish writing the novel I started ten years ago and send it"]:
             for shape in card.SHAPES:
                 im = card.draw({**EXAMPLE, "goal": goal}, shape)
-                bottom = im.crop((0, im.height - 50, im.width, im.height))
-                self.assertEqual(bottom.getcolors(), [(im.width * 50, paper)], (goal, shape))
+                bottom = im.crop((0, im.height - 30, im.width, im.height))
+                self.assertEqual(bottom.getcolors(), [(im.width * 30, paper)], (goal, shape))
 
     def test_words_break_only_where_they_should(self):
         from PIL import ImageFont
@@ -139,7 +219,8 @@ class Card(unittest.TestCase):
             (lambda c: c["steps"][0].__setitem__(0, "Congratulate extraordinarily uncharacteristic people"), "Too long"),
             (lambda c: c.__setitem__("goal", "Run \U0001f3c3 fast"), "emoji"),
             (lambda c: c.__setitem__("goal", "word " * 80), "goal is too long"),
-            (lambda c: c.__setitem__("today", ["Not on the card"]), "same words"),
+            (lambda c: c.__setitem__("done", ["Not on the card"]), "same words"),
+            (lambda c: c.__setitem__("order", [1, 2, 3]), "order"),
         ]:
             with self.assertRaisesRegex(ValueError, words):
                 card.draw(broken(change))
@@ -152,7 +233,7 @@ class Card(unittest.TestCase):
             r = run("card.py", src, out)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertLess(os.path.getsize(out), 1_000_000)
-            for args in [[src, os.path.join(d, "card.txt")], [os.path.join(d, "none.json"), out], [src]]:
+            for args in [[src, os.path.join(d, "card.txt")], [os.path.join(d, "none.json"), out], []]:
                 r = run("card.py", *args)
                 self.assertEqual(r.returncode, 1)
                 self.assertTrue(json.loads(r.stderr)["error"])
