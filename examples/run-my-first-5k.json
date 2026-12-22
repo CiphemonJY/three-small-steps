@@ -1,5 +1,6 @@
 {
   "goal": "Run my first 5K",
+  "color": "moss",
   "order": [6, 3, 8, 5, 2, 7, 4, 1],
   "steps": [
     ["Walk for ten minutes", "Stretch your calves", "Drink water, then run", "Do ten squats", "Warm up your ankles", "Do ten lunges", "Have a snack, then run", "Try your race breakfast"],

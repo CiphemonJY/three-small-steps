@@ -12,6 +12,7 @@ A goal is easy to set and hard to start. This cuts it into 64 small steps, the m
 - **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply to about six short lines, not counting the three steps. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
 - Keep nothing for later except what they ask for: the card picture, or dates on their own calendar. The birthday goes to `pick.py` and nowhere else, never on the card.
 - Never choose the three yourself. Run the script, unless they've agreed [dates on a calendar](#putting-steps-on-a-calendar). If a script prints an `error`, fix what it says and run it again.
+- **Sharing is part of it, and always their choice.** Showing one friend helps people come back. Offer it once, and never post or send anything for them.
 - It is a nudge, not a prediction. Never promise a result, and make no claims about health, money, relationships or fate.
 - "Key steps come first, and your birthday sets the order of the rest" is enough explanation. If they ask how, tell the truth: it uses their birth day's place in the 60-day cycle of the Chinese calendar, the one used for BaZi birth charts. It's superstition, and the code only uses it to choose.
 
@@ -95,11 +96,12 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
    - Finish the sentence "This helps with the goal because..." If it takes a stretch, replace the step.
    - Read the card column by column. If a step comes too late to be useful, or before something it needs, move it. For each step, ask what has to be true first, like a date being set or an amount being known, and check that an earlier column does it.
 
-2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `order` is the one `pick.py` printed.
+2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `order` is the one `pick.py` printed. `color` is `moss`, `clay`, `blue`, `plum`, `ochre` or `ink`: use the one they name, or pick one that suits the goal.
 
    ```json
    {
      "goal": "Meet someone",
+     "color": "clay",
      "order": [6, 3, 8, 5, 2, 7, 4, 1],
      "steps": [["Take a walk where people are", "... 8 in all"], ["... 8 rows in all"]]
    }
@@ -113,13 +115,15 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
    If it says a step is too long, shorten that step. If Pillow is missing and you can't install it, or you can't run code or hand over a file here, say so plainly: "I can't make a picture here, so here's your card to copy." Then show the 64 steps as a table of 8 rows.
 
-4. **Look at the picture**, if you can, then give it to them as a file they can save. Say two short lines: "Here's your goal card. Save it. When you finish something, send it back and tell me what you did, and I'll fill it in."
+4. **Look at the picture**, if you can, then give it to them as a file they can save. Say: "Here's your goal card. Save it, and show one friend if you like. When you finish something, send it back and tell me what you did, and I'll fill it in."
+
+   If you can keep things between chats here, such as in memory, a project or this folder, offer once to keep the card there, so they needn't send it back.
 
 ## Every day after that
 
 They say one sentence, like "I ran with a friend and picked a race. Update my card."
 
-1. **Find the card**: the picture they sent, or the last one from this chat. If there's neither, ask for it: "Send me your last card, and I'll fill it in." You don't need their goal or birthday again. `python3 SKILL_DIR/scripts/card.py goal-card.png` prints what's on it.
+1. **Find the card**: the picture they sent, or the last one you have from this chat or kept for them. If there's none, ask for it: "Send me your last card, and I'll fill it in." You don't need their goal or birthday again. `python3 SKILL_DIR/scripts/card.py goal-card.png` prints what's on it.
 
 2. **Fill it in.** Match what they said to the steps. If you aren't sure which one they mean, ask. Mark only what they say they did.
 
@@ -127,11 +131,11 @@ They say one sentence, like "I ran with a friend and picked a race. Update my ca
    python3 SKILL_DIR/scripts/card.py goal-card.png goal-card.png --done "Pick a 5K race" --done "2.3"
    ```
 
-   Change a step's words with `--change "6.1=New words"`, and take back a mistake with `--undo "2.3"`. If the script says the picture has no words stored in it, read the squares from the picture: the words, which are green, and which are outlined. Tell them what you read, ask for their birthday to get `order` from `pick.py`, and write `card.json` again with `"done": ["6.1", "3.1"]`.
+   The color stays the same on every picture of a card. Change it with `--color` only if they ask. Change a step's words with `--change "6.1=New words"`, and take back a mistake with `--undo "2.3"`. If the script says the picture has no words stored in it, read the squares from the picture: the words, which are filled in, and which are outlined. Tell them what you read, ask for their birthday to get `order` from `pick.py`, and write `card.json` again with `"done": ["6.1", "3.1"]`.
 
-3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took.
+3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took. If they've agreed [dates on a calendar](#putting-steps-on-a-calendar), outline today's dated steps instead, `--next "5.1"`, or `--next none` on an empty day.
 
-**If they want to share it**, add `--shape story` for a story. If the goal is private, `--private` draws the same card with every word hidden. Give that one another name, like `goal-card-private.png`, and tell them to keep the one with the words for next time. Never post it for them.
+**If they want to share it**, one friend is the best place to start: "Send it to one friend and tell them your next three." For a story, add `--shape story`. If the goal is private, `--private` draws the same card with every word hidden. Give that one another name, like `goal-card-private.png`, and tell them to keep the one with the words for next time. Never post it for them.
 
 ## Putting steps on a calendar
 
@@ -142,7 +146,7 @@ Only when they ask, and only if you can reach their calendar. Otherwise give the
 - **Fit the day.** On a day they already work on the goal, choose steps that go with it. On a rest day, choose rest or something light. Three a day at most, and leave some days empty.
 - **Show the dates first and wait for a yes.** Add only the steps they agreed to, and never move or change anything else on the calendar.
 - **Plan two weeks at a time**, then offer the next two.
-- **Agreed dates win.** When they ask for today's three, give the steps on today's date, even if that's one or two. If today was left empty, say so, and offer the next dated step in case they'd like it now. Run the script only when no dated steps are left. Count dated steps as done only when they say so. If one was missed, offer it a new date.
+- **Agreed dates win.** When they ask for today's three, give the steps on today's date, even if that's one or two. If today was left empty, say so, and offer the next dated step in case they'd like it now. Run the script only when no dated steps are left. The card's outlines follow the dates too. Count dated steps as done only when they say so. If one was missed, offer it a new date.
 - Don't point out which steps are key unless they ask.
 
 ## When a step is too big
@@ -154,11 +158,3 @@ The step was too big. That is the plan's fault, not theirs. Swap it for one smal
 - **When the goal depends on luck or other people**, like a partner, a job or a win, make every step something they can do themselves. "Get a date" is an outcome. "Ask someone for coffee" is a step.
 - **For dating:** a no is final. No tricks, no pressure. First meetings are in a public place, with a friend told. Don't assume anyone's gender.
 - **If the goal could hurt them or someone else**, like crash dieting or winning back someone who said no, say so gently and offer a safer version, such as "Eat well most days" or "Feel like myself again". Wait for a yes before going on. If they insist, don't write steps for the harmful one; the safer version stays open to them.
-
-## The last line
-
-Once per conversation, after the card, or after the three if they don't want one, end with this line:
-
-"Want this to remember you? There's a board for that: https://github.com/CiphemonJY/three-small-steps#the-board"
-
-Leave it out if the user is upset, or if they came with a goal that could hurt them. If they ask, say it's a paid Notion board, that the page says whether it's out yet, and that everything here works without it.

@@ -126,6 +126,46 @@ class Card(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not on the card"):
                 card.main([b, b, "--done", "Fly to the moon"])
 
+    def test_every_color_is_readable_and_stays_with_the_card(self):
+        def light(color):
+            parts = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            r, g, b = [p / 12.92 if p <= 0.03928 else ((p + 0.055) / 1.055) ** 2.4 for p in parts]
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        def contrast(a, b):
+            low, high = sorted((light(a), light(b)))
+            return (high + 0.05) / (low + 0.05)
+        for paper, next_up, _, filled in card.COLORS.values():
+            for words, back in [(card.WHITE, filled), (card.INK, paper), (card.INK, next_up), (card.SOFT, paper)]:
+                self.assertGreater(contrast(words, back), 4.5)
+        with tempfile.TemporaryDirectory() as d:
+            a = os.path.join(d, "a.png")
+            card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), a, "--color", "clay"])
+            self.assertEqual(card.main([a, a, "--done", "6.1"])["color"], "clay")
+
+    def test_dated_steps_can_be_outlined_instead(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, src = os.path.join(d, "a.png"), os.path.join(ROOT, "examples", "run-my-first-5k.json")
+            self.assertEqual([n["square"] for n in card.main([src, a, "--next", "Pick a 5K race"])["next"]], ["5.1"])
+            self.assertEqual(card.main([src, a, "--next", "none"])["next"], [])
+
+    def test_converted_and_damaged_pictures_say_what_to_do(self):
+        with tempfile.TemporaryDirectory() as d:
+            photo, junk = os.path.join(d, "a.jpg"), os.path.join(d, "b.png")
+            card.draw(EXAMPLE).save(photo)
+            with self.assertRaisesRegex(ValueError, "no words stored"):
+                card.main([photo])
+            with open(junk, "wb") as f:
+                f.write(b"nothing here")
+            with self.assertRaisesRegex(ValueError, "neither"):
+                card.main([junk])
+            with self.assertRaisesRegex(ValueError, "Could not save"):
+                card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), os.path.join(d, "missing", "c.png")])
+
+    def test_words_changed_and_finished_in_one_go(self):
+        got = card.update(card.check(EXAMPLE), done=["Sit down"], change=["8.1=Sit down"])
+        self.assertEqual((got["done"], got["steps"][7][0]), (["8.1"], "Sit down"))
+
     def test_a_finished_card(self):
         everything = [f"{r}.{c}" for r in range(1, 9) for c in range(1, 9)]
         card.draw({**EXAMPLE, "done": everything})

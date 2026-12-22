@@ -1,19 +1,25 @@
 # Three Small Steps
 
-**Your goal as 64 small steps. Your AI writes them, puts the key ones first, and gives you three to start with today.**
+**Don't know where to start? Start with three small things. Then show a friend.**
 
 <p align="center">
   <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K race and Pack your race bag. Three are outlined with the words Start here: Run a bit, walk a bit; Choose your run days; Take a rest day.">
 </p>
 
-Big goals and New Year's resolutions are easy to set and hard to start. So tell your AI the goal, and it cuts it into 64 small steps. Finishing them is how you get there.
+Big goals and New Year's resolutions are easy to set and hard to start. Tell your AI the goal, and it cuts it into 64 small steps on one card.
 
-- **You get your own goal card** as a picture to save, share or print. It fills in as you go.
-- **You only do three a day.** The other 61 can wait.
+1. **Make your card.**
+2. **Do three small things.** The other 61 can wait.
+3. **Show a friend.**
+4. **Come back tomorrow** and watch it fill in.
+
+What makes it work:
+
+- **You get your own goal card** as a picture to save, share or print, in a color you like.
 - **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it. If your AI is connected to your calendar, ask it to find days for them.
 - **It fits you.** Your AI uses what it already knows about you, or asks a couple of short questions.
 - **Too big? It gets smaller.** Say so, and your AI swaps that step for one that takes five minutes.
-- **It's free**, and it works for almost any goal.
+- **It's free**, with nothing to buy, and it works for almost any goal.
 
 ## Get it
 
@@ -56,20 +62,28 @@ npx skills add CiphemonJY/three-small-steps
 
 ## Every day after that
 
-Send your AI your last card and one sentence:
+With the skill added, send your AI your last card with one sentence:
 
 > I picked a race and ran with a friend. Update my card.
 
 You get today's card back, with those squares filled in and the next three outlined.
 
 <p align="center">
-  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are green and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day.">
+  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day.">
 </p>
 
-- **Keep the newest picture.** The skill saves nothing, so your card is the memory. If you're still in the same chat, you don't even need to send it.
+- **Keep the newest picture.** Your card is the memory, so the last one is all your AI needs. In the same chat, you don't even need to send it.
 - **Use the original file.** Screenshots and pictures saved from social media usually work too, but your AI has to read them by eye, so check the squares.
-- **Sharing it?** Ask for it "as a story", or "with the words hidden" if your goal is private.
 - **It counts squares, not days.** Miss a week and nothing on the card changes.
+
+## Show a friend
+
+It's easier to keep going when someone knows.
+
+- **Send your card to one friend** and tell them your next three. That's enough.
+- **Better, make one each.** Every card has this page's address at the bottom, so they can start their own.
+- **Posting it?** Ask your AI for it "as a story". It's a new picture every time.
+- **Private goal?** Ask for it "with the words hidden". Friends see the squares fill in, not what they say.
 
 ## What it's like
 
@@ -102,10 +116,6 @@ You can use AI this way for almost anything, not just goals.
 2. **Ask what it's assuming.** Then correct it. It can be wrong and still sound sure.
 3. **Ask for a smaller step.** "That's too much, what's the first five minutes?" works on taxes, too.
 4. **Keep private things private.** Leave out what you wouldn't want saved or shared.
-
-## The board
-
-Here, your card is only as up to date as the last picture you kept. A Notion board that remembers for you is on its way, with boxes to tick and a calendar. It will be a paid extra, and the link will be here when it's ready. Everything on this page is free and works without it.
 
 ## How does it choose?
 
