@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Draws a goal bingo card: one goal, 64 small steps, as a picture to save and share.
+"""Draws a goal card: one goal, 64 small steps, as a picture to save and share.
 
-    python3 card.py card.json goal-bingo-card.png [--shape story]
+    python3 card.py card.json goal-card.png [--shape story]
 
 card.json: {"goal": "...", "steps": [8 rows of 8 short steps], "today": [up to 3 of those steps]}
+The first step in each row is a key step and gets a small mark in its corner.
 Needs Pillow. No network. The font is Zen Kaku Gothic New (SIL Open Font License, see font_license.txt).
 """
 import argparse
@@ -14,7 +15,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAPER, OAT, LINE, INK, SOFT, WHITE = "#f5f1e9", "#e7dfd0", "#d3cabb", "#2c2a26", "#655f55", "#ffffff"
+PAPER, OAT, LINE, INK, SOFT, MOSS, WHITE = "#f5f1e9", "#e7dfd0", "#d3cabb", "#2c2a26", "#655f55", "#56614a", "#ffffff"
 SCALE = 2  # drawn at twice the size, so it stays sharp when someone zooms in
 SHAPES = {
     "post": dict(w=1080, h=1350, top=52, cell=120, goal=88, title=136),
@@ -139,11 +140,15 @@ def draw(card, shape="post"):
     def box(x, y, w, h, fill, line, width):
         d.rectangle([x * SCALE, y * SCALE, (x + w) * SCALE, (y + h) * SCALE], fill=fill, outline=line, width=width * SCALE)
 
+    def corner(x, y, size):
+        """The small mark on a key step."""
+        d.polygon([(x * SCALE, y * SCALE), ((x + size) * SCALE, y * SCALE), (x * SCALE, (y + size) * SCALE)], fill=MOSS)
+
     def write(x, y, text, font, fill, anchor="la"):
         d.text((x * SCALE, y * SCALE), text, font=font, fill=fill, anchor=anchor)
 
     y = s["top"]
-    write(margin, y, "My goal bingo card", fonts.get(38, "regular", False), SOFT)
+    write(margin, y, "64 small steps to", fonts.get(38, "regular", False), SOFT)
     y += 54
     title = fit(fonts, goal, s["w"] - 2 * margin, s["title"], s["goal"], 38)
     if not title:
@@ -176,11 +181,17 @@ def draw(card, shape="post"):
         raise ValueError(f"Too long to read on a phone, use fewer or shorter words: {'; '.join(too_long)}")
     for x, top in marked:
         box(x - 2, top - 2, cell_w + 4, cell_h + 4, None, INK, 7)
+    for r, row in enumerate(rows):
+        inside = 5 if row[0] in today else 1
+        corner(margin + inside, y + r * cell_h + inside, 17)
 
     y += 8 * cell_h + 30
     if marked:
         box(margin, y + 6, 34, 34, OAT, INK, 5)
-        write(margin + 48, y, "My first three" if len(marked) == 3 else "Start here", fonts.get(32, "regular", False), INK)
+        write(margin + 48, y, "Start here", fonts.get(32, "regular", False), INK)
+    x = margin + (250 if marked else 0)
+    corner(x, y + 11, 26)
+    write(x + 38, y, "Key step", fonts.get(32, "regular", False), INK)
     write(s["w"] - margin, y, "Three Small Steps", fonts.get(32, "bold", False), INK, "ra")
     return im
 
@@ -191,7 +202,7 @@ class Parser(argparse.ArgumentParser):
 
 
 def main(argv):
-    p = Parser(description="Draws a goal bingo card")
+    p = Parser(description="Draws a goal card")
     p.add_argument("card", help="the JSON file with the goal and 64 steps")
     p.add_argument("out", help="the picture to write, ending in .png")
     p.add_argument("--shape", choices=list(SHAPES), default="post", help="post (4:5, the default) or story (9:16)")

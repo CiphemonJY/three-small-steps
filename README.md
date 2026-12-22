@@ -1,15 +1,16 @@
 # Three Small Steps
 
-**A bingo card for your goal. Your AI writes it, then gives you three squares to start with today.**
+**Your goal as 64 small steps. Your AI writes them, puts the key ones first, and gives you three to start with today.**
 
 <p align="center">
-  <img src="examples/run-my-first-5k.png" width="480" alt="A goal bingo card headed Run my first 5K. Sixty-four squares each hold a small step, such as Walk ten minutes, Invite a friend and Pick a race. Three are outlined as My first three: Run a bit, walk a bit; Lay out your clothes; Read for fun.">
+  <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K race and Pack your race bag. The first step in each row is marked as a key step. Three are outlined with the words Start here: Run a bit, walk a bit; Choose your run days; Take a rest day.">
 </p>
 
-Big goals and New Year's resolutions are easy to set and hard to start. So tell your AI the goal, and it cuts it into 64 small squares.
+Big goals and New Year's resolutions are easy to set and hard to start. So tell your AI the goal, and it cuts it into 64 small steps. Finishing them is how you get there.
 
-- **You get your own card** as a picture to save, share or print. Color in a square whenever you finish one.
+- **You get your own goal card** as a picture to save, share or print. Color in a square whenever you finish one.
 - **You only do three a day.** The other 61 can wait.
+- **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it.
 - **Too big? It gets smaller.** Say so, and your AI swaps that step for one that takes five minutes.
 - **It's free**, and it works for almost any goal.
 
@@ -22,7 +23,7 @@ Copy this into any AI chat app and change the first line. There's nothing to ins
 ```
 My goal: run my first 5K
 
-Make me a goal bingo card: 64 small steps toward my goal, as a table with 8 rows of 8. Give each row its own theme: 1 body, 2 people, 3 doing the thing itself, 4 sharing and asking, 5 results, 6 focus, 7 learning, 8 rest. Each step starts with a verb, is under 30 characters, takes less than an hour, and sounds like something I'd be glad to do. Then pick three squares from three different rows for me to do today. Don't let me choose. If I say one is too big, make it smaller.
+Cut my goal into 64 small steps, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is small enough for an ordinary day, and sounds like something I'd be glad to do. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Then pick three steps from column 1 for me to do today. Don't let me choose. If I say one is too big, make it smaller.
 ```
 
 You'll get your card as a table. For the picture, add the skill.
@@ -34,7 +35,7 @@ A skill is a small set of instructions your AI keeps. It takes about two minutes
 1. **[Download three-small-steps.zip](https://github.com/CiphemonJY/three-small-steps/raw/main/three-small-steps.zip).** Leave it zipped. If your computer unzips it by itself, as Safari does, zip the `three-small-steps` folder again.
 2. In [Claude](https://claude.ai), open **Settings**, then **Capabilities**, and turn on **Code execution and file creation**. It may be called **Create and edit files**.
 3. Click **Plugins** in the sidebar, then **Add**, then **Upload plugin**, and choose the zip. If your sidebar says **Customize** instead, go to **Skills**, click **+**, then **Create skill**, then **Upload a skill**.
-4. Start a new chat and say: **"Make me a goal bingo card."**
+4. Start a new chat and say: **"Make me a goal card."**
 
 It works on the free plan. Menus move around, so if yours look different, see [Claude's own steps](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
@@ -52,16 +53,20 @@ npx skills add CiphemonJY/three-small-steps
 
 > **You:** I want to meet someone this year.
 >
-> **AI:** Good goal. When's your birthday? It picks where today's steps come from.
+> **AI:** Good goal. Do you already have a plan for it, or are we starting fresh?
+>
+> **You:** Starting fresh.
+>
+> **AI:** When's your birthday? It sets the order your steps come up in.
 >
 > **You:** May 20, 1990
 >
 > **AI:** Your goal: Meet someone. Here are your three for today.
-> 1. Do a hobby for 20 minutes
-> 2. End one stale chat kindly
-> 3. Mute the apps for tonight
+> 1. Pick a night to go out
+> 2. Say hi to someone new
+> 3. Plan a date you'd enjoy
 >
-> If one feels too big, tell me and I'll make it smaller. Want your whole bingo card as a picture?
+> If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
 
 ## The board
 
@@ -69,19 +74,19 @@ The card and the three steps start fresh in every new chat. A Notion board that 
 
 ## How does it choose?
 
-By your birthday. Your Chinese birth chart (BaZi) and a tarot card for the day pick three of the eight rows, and your AI picks a step from each.
+Key steps come first. After that, each step waits for the ones it needs. That still leaves several that could go first, and your birthday settles it: your birth day's place in the 60-day cycle of the Chinese calendar, the one behind BaZi birth charts, puts the eight parts of your goal in an order.
 
 It's superstition, and it does two useful things:
 
-- **It gives you somewhere to start.** Sixty-four squares have no natural order, and that is where people get lost.
+- **It gives you somewhere to start.** With 64 steps in front of you, choosing is where people get lost.
 - **It keeps you honest.** Left to ourselves, we pick the comfortable one again and again. Your birthday doesn't know which one that is.
 
-The rows are picked by code, not by the AI: same birthday, same day, same three rows. If you'd rather not give your birthday, say so and it will use a stand-in.
+The three are picked by code, not by the AI: same birthday, same order. If you miss a few days, nothing is skipped. The same steps are there when you come back. If you'd rather not give your birthday, say so and it will use a stand-in.
 
 ## Good to know
 
 - This is a nudge, not a prediction. It won't tell you anything about your health, money or future.
-- The skill sends nothing anywhere and keeps only the picture you asked for. Your birthday isn't on it. Your AI app sees what you type under its own privacy terms.
+- The skill sends nothing anywhere and keeps only the picture you asked for, plus a temporary file of your steps to draw it from. Your birthday isn't on it. Your AI app sees what you type under its own privacy terms.
 - The card's built-in font covers English and Western European languages. Others depend on the fonts where your AI runs.
 
 ## For developers

@@ -1,14 +1,14 @@
 {
   "goal": "Run my first 5K",
-  "today": ["Lay out your clothes", "Run a bit, walk a bit", "Read for fun"],
+  "today": ["Choose your run days", "Run a bit, walk a bit", "Take a rest day"],
   "steps": [
-    ["Walk ten minutes", "Stretch your calves", "Drink some water", "Try ten squats", "Eat a good breakfast", "Balance on one foot", "Roll your ankles", "Cook a warm dinner"],
-    ["Invite a friend", "Thank a friend", "Walk with someone", "Look up a run club", "Call someone you like", "Walk a dog", "Meet for coffee", "Cheer on a runner"],
-    ["Jog for two songs", "Run to a big tree", "Take an easy loop", "Run one slow mile", "Run a bit, walk a bit", "Jog down a new street", "Run up a small hill", "Jog past a park"],
-    ["Say your goal out loud", "Share a running song", "Ask for one tip", "Tell someone at work", "Show off your shoes", "Ask for company", "Swap a playlist", "Tell your family"],
-    ["Pick a race", "Time one mile", "Map a short route", "Write down one run", "Check the race date", "Write down a win", "Choose a treat", "Finish one chore"],
-    ["Lay out your clothes", "Pick a time to run", "Put shoes by the door", "Plan for a rainy day", "Skip one episode", "Choose a rest day", "Charge your earbuds", "Say no to one thing"],
-    ["Learn one warm-up", "Read a 5K plan", "Watch a form video", "Read a runner's story", "Learn to go slower", "Ask about shoes", "Try a new lacing", "Note what felt good"],
-    ["Go to bed early", "Take a warm bath", "Put your feet up", "Sit in the sun", "Read for fun", "Take a short nap", "Play a favorite song", "Do nothing for a bit"]
+    ["Walk for ten minutes", "Stretch your calves", "Drink water, then run", "Do ten squats", "Warm up your ankles", "Do ten lunges", "Have a snack, then run", "Try your race breakfast"],
+    ["Ask a runner for a tip", "Invite a friend to run", "Run with a friend", "Find a run club", "Jog with a neighbor", "Thank your run buddy", "Invite friends to cheer", "Plan a post-race brunch"],
+    ["Run a bit, walk a bit", "Jog for two songs", "Run an easy loop", "Run for ten minutes", "Run up a small hill", "Run one slow mile", "Run two slow miles", "Run part of the route"],
+    ["Share your 5K goal", "Share a running song", "Show off your run shoes", "Say “I’m a runner”", "Post a run photo", "Swap run playlists", "Tell family the race day", "Share your race plan"],
+    ["Pick a 5K race", "Sign up for the race", "Write down one run", "Time one mile", "Run a little farther", "Count your runs so far", "Map the race route", "Set a kind race goal"],
+    ["Choose your run days", "Put shoes by the door", "Mark race day", "Lay out your run clothes", "Plan a rainy day run", "Make a run playlist", "Plan your race morning", "Pack your race bag"],
+    ["Read a 5K plan", "Get help picking shoes", "Learn one warm-up", "Learn to pace a run", "Watch a running form video", "Note how a run felt", "Read a first-race story", "Look up race day tips"],
+    ["Take a rest day", "Walk to cool down", "Sleep well before a run", "Put your legs up", "Soak tired feet", "Run without a watch", "Take a gentle jog", "Rest up for race day"]
   ]
 }

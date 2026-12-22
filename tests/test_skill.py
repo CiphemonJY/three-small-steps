@@ -17,7 +17,7 @@ sys.path[:0] = [SCRIPTS, ROOT]
 sys.dont_write_bytecode = True
 import build_zip  # noqa: E402
 import card  # noqa: E402
-import today  # noqa: E402
+import pick  # noqa: E402
 
 with open(os.path.join(ROOT, "examples", "run-my-first-5k.json"), encoding="utf-8") as f:
     EXAMPLE = json.load(f)
@@ -27,35 +27,52 @@ def run(script, *args):
     return subprocess.run([sys.executable, "-B", os.path.join(SCRIPTS, script), *args], capture_output=True, text=True, encoding="utf-8")
 
 
-class Today(unittest.TestCase):
-    def test_known_picks(self):  # worked out by hand from the rule, with made-up birthdays
-        for dob, day, want in [
-            ("2000-01-01", "2027-01-01", [3, 1, 2]), ("1980-02-29", "2027-01-01", [8, 6, 7]),
-            ("1995-05-05", "2027-02-14", [8, 6, 4]), ("1972-10-10", "2027-06-30", [6, 5, 2]),
-            ("2008-08-08", "2027-12-31", [5, 1, 7]), ("1960-07-04", "2028-02-29", [4, 7, 2]),
-        ]:
-            self.assertEqual(today.pick(date.fromisoformat(dob), date.fromisoformat(day)), want)
+class Pick(unittest.TestCase):
+    def test_known_orders(self):  # worked out by hand from the rule, with made-up birthdays
+        for dob, want in [("2000-01-01", [7, 4, 1, 6, 3, 8, 5, 2]), ("1990-05-20", [6, 3, 8, 5, 2, 7, 4, 1])]:
+            self.assertEqual(pick.row_order(date.fromisoformat(dob)), want)
 
-    def test_three_different_rows_and_all_eight_within_a_month(self):
+    def test_a_full_run_for_every_birthday(self):
         for b in range(60):
-            dob = date(1990, 1, 1) + timedelta(b)
-            days = [today.pick(dob, date(2027, 1, 1) + timedelta(d)) for d in range(400)]
-            for three in days:
-                self.assertEqual(len(set(three)), 3)
-                self.assertTrue(set(three) <= set(range(1, 9)))
-            for i in range(len(days) - 31):
-                self.assertEqual(len({a for three in days[i:i + 31] for a in three}), 8)
+            dob, done, days = date(1990, 1, 1) + timedelta(b), [], []
+            self.assertEqual(sorted(pick.row_order(dob)), list(range(1, 9)))
+            while len(done) < 64:
+                three = pick.next_three(dob, done)
+                self.assertEqual(len({r for r, _ in three}), len(three))
+                days.append(three)
+                done += three
+            self.assertEqual(len(days), 22)
+            self.assertEqual(len(set(done)), 64)
+            self.assertEqual({c for _, c in done[:8]}, {1})  # the key steps come first
+            columns = [c for _, c in done]
+            self.assertEqual(columns, sorted(columns))  # nothing before what it relies on
+
+    def test_nothing_is_skipped_after_a_break(self):
+        dob = date(1990, 5, 20)
+        first = pick.next_three(dob)
+        self.assertEqual(pick.next_three(dob, []), first)
+        self.assertIn(first[0], pick.next_three(dob, first[1:]))
+        self.assertEqual(pick.next_three(dob, [(r, c) for r in range(1, 9) for c in range(1, 9)]), [])
+
+    def test_race_day_is_marked_before_race_day(self):
+        dob, done, words = date(1990, 5, 20), [], []
+        while len(done) < 64:
+            done += pick.next_three(dob, done)
+        words = [EXAMPLE["steps"][r - 1][c - 1] for r, c in done]
+        for early, late in [("Pick a 5K race", "Sign up for the race"), ("Sign up for the race", "Mark race day"), ("Mark race day", "Pack your race bag")]:
+            self.assertLess(words.index(early), words.index(late))
+        self.assertEqual(words[:3], EXAMPLE["today"])
 
     def test_command(self):
-        a = run("today.py", "--dob", "1990-05-20", "--date", "2027-01-04")
-        self.assertEqual(a.returncode, 0, a.stderr)
-        self.assertEqual([x["row"] for x in json.loads(a.stdout)["areas"]], [8, 5, 6])
-        self.assertEqual(run("today.py", "--dob", "1990-05-20").returncode, 0)
+        a = run("pick.py", "--dob", "1990-05-20")
+        self.assertEqual([x["square"] for x in json.loads(a.stdout)["next"]], ["6.1", "3.1", "8.1"])
+        a = run("pick.py", "--dob", "1990-05-20", "--done", "6.1, 3.1")
+        self.assertEqual([x["square"] for x in json.loads(a.stdout)["next"]], ["8.1", "5.1", "2.1"])
 
     def test_bad_input_says_what_to_fix(self):
         for args in [[], ["--dob", "1990-02-30"], ["--dob", "05/20/1990"], ["--dob", "1890-01-01"], ["--dob"],
-                     ["--dob", "2028-01-01", "--date", "2027-01-01"], ["--dob", "1990-05-20", "--tz", "Nowhere/Here"], ["--name", "x"]]:
-            r = run("today.py", *args)
+                     ["--dob", "2099-01-01"], ["--dob", "1990-05-20", "--done", "9.1"], ["--name", "x"]]:
+            r = run("pick.py", *args)
             self.assertEqual(r.returncode, 1, args)
             self.assertTrue(json.loads(r.stderr)["error"], args)
 
@@ -104,7 +121,7 @@ class Card(unittest.TestCase):
             (lambda c: c.pop("goal"), "goal"),
             (lambda c: c["steps"].pop(), "8 rows"),
             (lambda c: c["steps"][2].pop(), "Row 3"),
-            (lambda c: c["steps"][0].__setitem__(0, "Pick a race"), "twice"),
+            (lambda c: c["steps"][0].__setitem__(0, "Pick a 5K race"), "twice"),
             (lambda c: c["steps"][0].__setitem__(0, "Congratulate extraordinarily uncharacteristic people"), "Too long"),
             (lambda c: c.__setitem__("goal", "Run \U0001f3c3 fast"), "emoji"),
             (lambda c: c.__setitem__("goal", "word " * 80), "goal is too long"),
