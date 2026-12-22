@@ -183,7 +183,7 @@ def draw(card, shape="post"):
         box(x - 2, top - 2, cell_w + 4, cell_h + 4, None, INK, 7)
     for r, row in enumerate(rows):
         inside = 5 if row[0] in today else 1
-        corner(margin + inside, y + r * cell_h + inside, 17)
+        corner(margin + inside, y + r * cell_h + inside, 13)
 
     y += 8 * cell_h + 30
     if marked:

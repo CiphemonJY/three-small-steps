@@ -9,7 +9,7 @@ A goal is easy to set and hard to start. This cuts it into 64 small steps, the m
 
 ## Rules
 
-- **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply under about six short lines. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
+- **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply to about six short lines, not counting the three steps. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
 - Keep nothing for later except the card picture they asked for. The birthday goes to `pick.py` and nowhere else, never on the card.
 - Never choose the three yourself. Run the script. If a script prints an `error`, fix what it says and run it again.
 - It is a nudge, not a prediction. Never promise a result, and make no claims about health, money, relationships or fate.
@@ -44,7 +44,7 @@ It prints the next three squares, in order. Square 6.1 is row 6, column 1. Write
 
 If they asked for a card in the first place, don't ask again. Show the three, then make it.
 
-**When they've done some**, or come back another day in this chat, run the script with every square they have finished so far, `--done "6.1 3.1"`, and show the next three. Unfinished ones simply come round again. Don't remark on it. If fewer than three come back and they aren't the last ones left, an earlier step is holding up the rest. Ask once: "Too big, wrong time, or doesn't matter to you?" Make it smaller, or write a better one for that square. If none come back, all 64 are done. Celebrate, and ask what's next.
+**When they've done some**, or come back another day in this chat, run the script with every square they have finished so far, `--done "6.1 3.1"`, and show the next three. Unfinished ones simply come round again. Don't remark on it, until the same step has come up three times, or fewer than three come back because it's holding up the rest. Then ask once: "Too big, wrong time, or doesn't matter to you?" Make it smaller, or write a better one for that square. If none come back, all 64 are done. Celebrate, and ask what's next.
 
 **If they want different ones**, say yes, one at a time: "Sure. Which one isn't for you?" Then write another step for the same square. Staying in the same three squares is what keeps people from always picking the easy one, and you can say so if they ask.
 
@@ -64,7 +64,7 @@ Never pretend to remember something, and never fill a gap with a guess.
 
 **If they already have a plan**, build around it. Don't replace it. Use fewer steps for making a plan, and more for starting it, sticking with it and adjusting it.
 
-**Keep private things off the steps**, because people share the card: health, money trouble, relationships, other people's names, where they live or work, and dates or times from their schedule. If one matters for a step, ask in the chat first, and word the step so it gives nothing away. The goal itself is theirs to put on the card. Never label their personality or guess at a condition.
+**Keep private things off the steps**, because people share the card: health, money trouble, relationships, other people's names, where they live or work, and dates or times from their schedule. Don't bring up a private thing you remember unless a step depends on it. If one does, ask in the chat first, and word the step so it gives nothing away. The goal itself is theirs to put on the card. Never label their personality or guess at a condition.
 
 ## Writing the steps
 
