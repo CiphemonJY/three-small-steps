@@ -113,7 +113,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
    python3 SKILL_DIR/scripts/card.py card.json goal-card.png
    ```
 
-   If it says a step is too long, shorten that step. If Pillow is missing and you can't install it, or you can't run code or hand over a file here, say so plainly: "I can't make a picture here, but this page can. Copy the list and paste it at ciphemonjy.github.io/three-small-steps." Then write the list in one code block: "Goal: Meet someone" on the first line, then 64 lines like `1.1 Take a walk where people are`, each with the row, a dot, the column and the step. Tell them to put in their birthday there too, so the order stays the same.
+   If it says a step is too long, shorten that step. If Pillow is missing and you can't install it, or you can't run code or hand over a file here, say so plainly: "I can't make a picture here, so here's your card to copy." Then show the 64 steps as a table of 8 rows.
 
 4. **Look at the picture**, if you can, then give it to them as a file they can save. Say: "Here's your goal card. Save it, and show one friend if you like. When you finish something, send it back and tell me what you did, and I'll fill it in."
 

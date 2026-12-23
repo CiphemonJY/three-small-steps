@@ -23,34 +23,25 @@ What makes it work:
 
 ## Get it
 
-### On your phone, with nothing to install
+### Just try it
 
-**[Make a card](https://ciphemonjy.github.io/three-small-steps/)**
-
-The page gives you a message for your AI. Paste it into any AI chat app, such as Claude, ChatGPT or Gemini, answer its questions, and paste its list back. You get your card and your first three steps. Tap a square when it's done, and save the new picture to share. Nothing you type on the page is sent anywhere.
-
-<details>
-<summary>The message, if you'd rather copy it from here</summary>
+Never used AI much? Start here. Open any AI chat app, such as Claude, ChatGPT or Gemini, paste this in and change the first line. There's nothing to install.
 
 ```
 My goal: run my first 5K
 
 First, tell me in two lines what you already know about me that could help, so I can correct it, and wait for my answer. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
 
-Then cut my goal into 64 small steps that fit me: 8 areas with 8 steps each. The areas are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. Step 1 of each area is its key step. I'll do step 1 of every area before step 2 of any, and so on, so no step may need one with the same step number or a later one. Each step starts with a verb, is under 30 characters, is small enough for an ordinary day, and sounds like something I'd be glad to do. No two are the same. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
+Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is small enough for an ordinary day, and sounds like something I'd be glad to do. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
 
-Write them in one code block that I can copy. Its first line is "Goal: " and my goal in a few words. Then come 64 lines, each with the area, a dot, the step number and the step, like this:
-1.1 Walk for ten minutes
-No emoji, and nothing else in the block.
-
-Don't pick where I start. Tell me to paste the block at ciphemonjy.github.io/three-small-steps, which draws my card and gives me my first three. If I ever say a step is too big, give me one that takes five minutes.
+Then pick three steps from column 1 for me to do today. Don't let me choose. If I say one is too big, make it smaller.
 ```
 
-</details>
+You'll get your steps as a table. For the picture, and three steps picked by code, add the skill.
 
 ### Add it to Claude
 
-With the skill, your AI makes the card itself, with no pasting back and forth. A skill is a small set of instructions your AI keeps. It takes about two minutes, and it's easiest on a computer.
+A skill is a small set of instructions your AI keeps. It takes about two minutes, and it's easiest on a computer.
 
 1. **[Download three-small-steps.zip](https://github.com/CiphemonJY/three-small-steps/raw/main/three-small-steps.zip).** Leave it zipped. If your computer unzips it by itself, as Safari does, zip the `three-small-steps` folder again.
 2. In [Claude](https://claude.ai), open **Settings**, then **Capabilities**, and turn on **Code execution and file creation**. It may be called **Create and edit files**.
@@ -61,7 +52,7 @@ It works on the free plan. Menus move around, so if yours look different, see [C
 
 ### Other apps
 
-Gemini takes the same zip on its website: open the menu, then **Customize**, **Skills**, **Create**, **Upload** ([Google's steps](https://support.google.com/gemini/answer/17094296)). We haven't tried it there yet. If an app can't draw the picture, it can write the list for [the page](https://ciphemonjy.github.io/three-small-steps/) instead.
+Gemini takes the same zip on its website: open the menu, then **Customize**, **Skills**, **Create**, **Upload** ([Google's steps](https://support.google.com/gemini/answer/17094296)). We haven't tried it there yet. If an app can't draw the picture, you'll still get the card as a table.
 
 For Claude Code and other coding agents:
 
@@ -71,18 +62,18 @@ npx skills add CiphemonJY/three-small-steps
 
 ## Every day after that
 
-On the page, tap what you finished and save the new picture. With the skill, send your AI your last card with one sentence:
+With the skill added, send your AI your last card with one sentence:
 
 > I picked a race and ran with a friend. Update my card.
 
 You get today's card back, with those squares filled in and the next three outlined.
 
 <p align="center">
-  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day.">
+  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day. A key at the bottom says which is which: Next up and Done.">
 </p>
 
-- **Keep the newest picture.** Your card is the memory, so the last one is all you need. The page and the skill can both open it. In the same chat, you don't even need to send it.
-- **Use the original file.** The page can't open screenshots or pictures saved from social media. Your AI usually can, by eye, so check the squares.
+- **Keep the newest picture.** Your card is the memory, so the last one is all your AI needs. In the same chat, you don't even need to send it.
+- **Use the original file.** Screenshots and pictures saved from social media usually work too, but your AI has to read them by eye, so check the squares.
 - **It counts squares, not days.** Miss a week and nothing on the card changes.
 
 ## Show a friend
@@ -91,8 +82,8 @@ It's easier to keep going when someone knows.
 
 - **Send your card to one friend** and tell them your next three. That's enough.
 - **Better, make one each.** Every card has this page's address at the bottom, so they can start their own.
-- **Posting it?** Pick the tall one, or ask your AI for it "as a story". It's a new picture every time.
-- **Private goal?** Hide the words, or ask for it "with the words hidden". Friends see the squares fill in, not what they say.
+- **Posting it?** Ask your AI for it "as a story". It's a new picture every time.
+- **Private goal?** Ask for it "with the words hidden". Friends see the squares fill in, not what they say.
 
 ## What it's like
 
@@ -141,12 +132,11 @@ The three are picked by code, not by the AI: same birthday, same order. If you m
 
 - This is a nudge, not a prediction. It won't tell you anything about your health, money or future.
 - The skill sends nothing anywhere and keeps only what you ask for: the picture, drawn from a temporary file of your steps, or dates on your own calendar. The picture file also holds the words on the card and the order of its rows, so your AI can pick up from it. Your birthday isn't in it, and a card with the words hidden holds no words at all. Your AI app sees what you type under its own privacy terms.
-- The page keeps your card in your own browser, and nowhere else. It doesn't keep your birthday.
 - The card's built-in font covers English and Western European languages. Others depend on the fonts where your AI runs.
 
 ## For developers
 
-The skill is in [skills/three-small-steps](skills/three-small-steps): one page of instructions and two short Python scripts. `card.py` needs Pillow. The page is one file, [docs/index.html](docs/index.html), with no build step. Run the tests with `python3 -m unittest discover tests`, and rebuild the zip with `python3 build_zip.py`.
+The skill is in [skills/three-small-steps](skills/three-small-steps): one page of instructions and two short Python scripts. `card.py` needs Pillow. Run the tests with `python3 -m unittest discover tests`, and rebuild the zip with `python3 build_zip.py`.
 
 Code: MIT. Font: [Zen Kaku Gothic New](https://github.com/googlefonts/zen-kakugothic), SIL Open Font License.
 

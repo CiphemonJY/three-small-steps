@@ -230,11 +230,14 @@ def draw(card, shape="post", private=False, coming=None):
         box(x - 2, top - 2, cell_w + 4, cell_h + 4, None, INK, 7)
 
     y += 8 * cell_h + 22
-    if marked:
-        box(margin, y + 6, 34, 34, next_up, INK, 5)
-        write(margin + 48, y, ("Next up" if done else "Start here"), fonts.get(32, "regular", False), INK)
-    elif len(done) == 64:
-        write(margin, y, "All done", fonts.get(32, "bold", False), INK)
+    x = margin
+    for shown, label, fill, line in [(marked, "Next up" if done else "Start here", next_up, INK),
+                                     (done, "Done" if len(done) < 64 else "All done", filled, filled)]:
+        if shown:
+            box(x, y + 6, 34, 34, fill, line, 5)
+            font = fonts.get(32, "regular", False)
+            write(x + 48, y, label, font, INK)
+            x += 48 + font.getlength(label) / SCALE + 36
     write(s["w"] - margin, y, "Three Small Steps", fonts.get(32, "bold", False), INK, "ra")
     write(s["w"] - margin, y + 43, ADDRESS, fonts.get(22, "regular", False), SOFT, "ra")
     return im

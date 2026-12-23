@@ -262,15 +262,12 @@ class Page(unittest.TestCase):
         with open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8") as f:
             cls.page = f.read()
 
-    def test_same_fonts_colors_and_message(self):
+    def test_same_fonts_and_colors(self):
         for weight in ("regular", "bold"):
             with open(os.path.join(ROOT, "skills", "three-small-steps", "scripts", f"font_{weight}.txt"), encoding="ascii") as f:
                 self.assertIn("".join(f.read().split()), self.page)
         for name, colors in card.COLORS.items():
             self.assertIn(f"  {name}: {json.dumps(list(colors))},", self.page)
-        message = re.search(r'id="message">(.*?)</script>', self.page, re.S).group(1)
-        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            self.assertIn(message.replace("{goal}", "run my first 5K"), f.read())
 
     def test_loads_nothing_from_elsewhere(self):
         self.assertIn("default-src 'none'", self.page)
@@ -284,15 +281,16 @@ class Page(unittest.TestCase):
         bold = "\n".join(f"- **{r}.{c}** \u2013 {s}" for r, row in enumerate(steps, 1) for c, s in enumerate(row, 1))
         table = "| Area | " + " | ".join(f"Column {n}" for n in range(1, 9)) + " |\n" + "|---" * 9 + "|\n"
         table += "\n".join(f"| {r} | " + " | ".join(row) + " |" for r, row in enumerate(steps, 1))
+        remarks = "Goal: here is your plan!\n1.1 is where to start.\n\n" + block + "\n1.1 and 2.1 are your key steps.\nGoal: have fun"
         code = self.page[self.page.index("const tidy ="):self.page.index("// A card someone opens")]
         code = "const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];" + code + f"""
-        const [days, lists, card] = {json.dumps([days, [block, bold, table], card.check({**EXAMPLE, "done": ["6.1", "3.1", "8.1", "5.1"]})])};
+        const [days, lists, card] = {json.dumps([days, [block, bold, table, remarks], card.check({**EXAMPLE, "done": ["6.1", "3.1", "8.1", "5.1"]})])};
         console.log(JSON.stringify([days.map(rowOrder), lists.map(readList), nextThree(card), problemWith(readList("hello").steps)]))"""
         orders, lists, three, problem = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
         self.assertEqual(orders, [pick.row_order(date.fromisoformat(d)) for d in days])
         for got in lists:
             self.assertEqual(got["steps"], card.check(EXAMPLE)["steps"])
-        self.assertEqual(lists[0]["goal"], "Run my first 5K")
+        self.assertEqual([lists[0]["goal"], lists[3]["goal"]], ["Run my first 5K"] * 2)
         self.assertEqual(three, ["2.1", "7.1", "4.1"])
         self.assertIn("couldn't find", problem)
 
