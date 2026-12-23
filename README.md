@@ -9,9 +9,9 @@
 Big goals and New Year's resolutions are easy to set and hard to start. Tell your AI the goal, and it cuts it into 64 small steps on one card.
 
 1. **Make your card.**
-2. **Do three small things.** Each square is something you do once, not every day. The other 61 can wait.
+2. **Do three small things.** You finish each square once. It isn't a daily list. The other 61 can wait.
 3. **Show a friend.**
-4. **Come back tomorrow** for three different ones, and watch it fill in. If one felt good, keep doing it.
+4. **Come back tomorrow** for three different ones, and watch it fill in. If it's a habit, the square just sets it up.
 
 What makes it work:
 
@@ -32,7 +32,7 @@ My goal: run my first 5K
 
 First, tell me in two lines what you already know about me that could help, so I can correct it, and wait for my answer. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
 
-Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is something I do once and small enough for an ordinary day, and sounds like something I'd be glad to do. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
+Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is something I can finish on an ordinary day, and sounds like something I'd be glad to do. If it's really a habit, make the step set it up so it lasts: "Keep a water bottle on my desk", not "Drink a glass of water". One practice session is fine when it builds toward my goal. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
 
 Then pick three steps from column 1 for me to do today. Don't let me choose. If I say one is too big, make it smaller.
 ```

@@ -41,7 +41,7 @@ It prints the order of the rows, and the next three squares. Square 6.1 is row 6
 > 2. Say hi to someone new
 > 3. Take yourself somewhere fun
 >
-> You only do each one once. If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
+> You finish each one once. If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
 
 If they asked for a card in the first place, don't ask again. Show the three, then make it.
 
@@ -84,9 +84,9 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
 **Columns go in the order the steps are useful.** Column 1 holds the eight key steps, the ones the goal depends on most in each area. They look like every other square on the card. Their weight shows in the order, and in [the dates they get](#putting-steps-on-a-calendar). All eight can be done in the first few days. Everything comes up column by column, three a day, so all 64 take about three weeks at the fastest. A step can rely on any earlier column, never on its own or a later one. "Sign up for the race" sits after "Pick a 5K race", and "Mark race day" long before "Pack your race bag". If the goal's date is months away, write late steps that work any time, like "Write a race bag list".
 
-**Every step helps with this goal, and a stranger reading the goal and that one square would see how.** Bend the row to fit the goal, never the other way round. For "Run my first 5K", row 8 is "Put your legs up", not "Read for fun". For "Save for a trip", row 1 is "Cook dinner at home", not "Stretch your back". If the goal itself is broad, like "Improve my life", everyday steps such as calling a friend or going to bed on time do fit.
+**Every step helps with this goal, and a stranger reading the goal and that one square would see how.** Bend the row to fit the goal, never the other way round. For "Run my first 5K", row 8 is "Put your legs up", not "Read for fun". For "Save for a trip", row 1 is "Plan a week of lunches", not "Stretch your back". If the goal itself is broad, like "Improve my life", everyday steps such as calling a friend or clearing one drawer do fit.
 
-**One-time steps fill the card better than routines.** For something that repeats, like a workout or a class, use one square to set it up and one or two to build on it, like "Finish week one". Word everyday steps so it's plain that once is enough: "Go to bed by ten tonight", not "Sleep well".
+**Every square is something they can finish.** If it's really a habit, the square sets it up so it lasts: "Keep a water bottle on your desk", not "Drink a glass of water". "Set a bedtime alarm", not "Go to bed early". One practice session is fine when it builds toward the goal, like "Jog for two songs". For a workout or a class that repeats, use one square to set it up and one or two to build on it, like "Finish week one".
 
 **A good step** starts with a verb, fits a small square (about 22 characters, 30 at most, no word over 11 letters), is small enough for an ordinary day, and is clearly done or not done. No emoji. No two the same or nearly the same. Make it warm and plain, something they'd be glad to do: "Catch up with a friend", not "Have a friend check in on you".
 
@@ -94,6 +94,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
 1. **Write all 64 steps.** Put the three they already have in their own squares, in the same words. Then check every one:
    - Finish the sentence "This helps with the goal because..." If it takes a stretch, replace the step.
+   - Ask "Would doing this once change anything?" If not, it's a habit: make the square set it up instead.
    - Read the card column by column. If a step comes too late to be useful, or before something it needs, move it. For each step, ask what has to be true first, like a date being set or an amount being known, and check that an earlier column does it.
 
 2. **Save them as `card.json`** in a temporary folder. Keep the goal in their own words, but short enough for a title. It's printed under "64 small steps to", so "Save for a trip" works better than "My trip fund". `order` is the one `pick.py` printed. `color` is `green`, `clay`, `blue`, `plum`, `gold` or `charcoal`: use the one they name, or pick one that suits the goal.
@@ -115,7 +116,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
    If it says a step is too long, shorten that step. If Pillow is missing and you can't install it, or you can't run code or hand over a file here, say so plainly: "I can't make a picture here, so here's your card to copy." Then show the 64 steps as a table of 8 rows.
 
-4. **Look at the picture**, if you can, then give it to them as a file they can save. Say: "Here's your goal card. Each square is something you do once, three different ones a day. If one feels good, keep it up. Save it, and show one friend if you like. When you finish something, send it back and tell me what you did, and I'll fill it in."
+4. **Look at the picture**, if you can, then give it to them as a file they can save. Say: "Here's your goal card. You finish each square once, three different ones a day. Save it, and show one friend if you like. When you finish something, send it back and tell me what you did, and I'll fill it in."
 
    If you can keep things between chats here, such as in memory, a project or this folder, offer once to keep the card there, so they needn't send it back.
 
