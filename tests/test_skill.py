@@ -70,7 +70,7 @@ class Pick(unittest.TestCase):
                 done |= {s for s in three if s not in avoided and random.random() < 0.6}
 
     def test_race_day_is_marked_before_race_day(self):
-        dob, done, words = date(1990, 5, 20), [], []
+        dob, done, words = date(1990, 5, 9), [], []
         while len(done) < 64:
             done += pick.next_three(dob, done)
         words = [EXAMPLE["steps"][r - 1][c - 1] for r, c in done]
@@ -110,10 +110,10 @@ class Card(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             a, b, hidden = (os.path.join(d, n) for n in ("a.png", "b.png", "hidden.png"))
             card.main([os.path.join(ROOT, "examples", "run-my-first-5k.json"), a])
-            r = card.main([a, b, "--done", "choose your run days", "--done", "3.1", "--change", "8.1=Sit down for a minute"])
-            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (2, ["8.1", "5.1", "2.1"]))
+            r = card.main([a, b, "--done", "pick 3 days to run", "--done", "3.1", "--change", "8.1=Sit down for a minute"])
+            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (2, ["1.1", "4.1", "7.1"]))
             r = card.main([b, b, "--undo", "3.1"])
-            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (1, ["3.1", "8.1", "5.1"]))
+            self.assertEqual((r["done"], [n["square"] for n in r["next"]]), (1, ["3.1", "1.1", "4.1"]))
             self.assertEqual(card.main([b])["steps"][7][0], "Sit down for a minute")
             card.main([b, hidden, "--private"])
             with open(hidden, "rb") as f:
@@ -293,7 +293,7 @@ class Page(unittest.TestCase):
         for got in lists:
             self.assertEqual(got["steps"], card.check(EXAMPLE)["steps"])
         self.assertEqual([lists[0]["goal"], lists[3]["goal"]], ["Run my first 5K"] * 2)
-        self.assertEqual(three, ["2.1", "7.1", "4.1"])
+        self.assertEqual(three, ["1.1", "4.1", "7.1"])
         self.assertIn("couldn't find", problem)
 
 

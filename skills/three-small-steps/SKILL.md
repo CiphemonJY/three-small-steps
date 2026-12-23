@@ -11,7 +11,7 @@ A goal is easy to set and hard to start. This cuts it into 64 small steps, the m
 
 - **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply to about six short lines, not counting the three steps. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
 - Keep nothing for later except what they ask for: the card picture, or dates on their own calendar. The birthday goes to `pick.py` and nowhere else, never on the card.
-- Never choose the three yourself. Run the script, unless they've agreed [dates on a calendar](#putting-steps-on-a-calendar). If a script prints an `error`, fix what it says and run it again.
+- Never choose the three yourself. Run the script, unless they've agreed [dates for single steps](#putting-steps-on-a-calendar). Repeating routines don't count. If a script prints an `error`, fix what it says and run it again.
 - **Sharing is part of it, and always their choice.** Showing one friend helps people come back. Offer it once, and never post or send anything for them.
 - It is a nudge, not a prediction. Never promise a result, and make no claims about health, money, relationships or fate.
 - "Key steps come first, and your birthday sets the order of the rest" is enough explanation. If they ask how, tell the truth: it uses their birth day's place in the 60-day cycle of the Chinese calendar, the one used for BaZi birth charts. It's superstition, and the code only uses it to choose.
@@ -71,7 +71,7 @@ How to ask:
 - **Say why when it's personal:** "Any injuries I should plan around? It won't go on the card."
 - **Then say what you heard** in three or four lines, and wait for a yes: "Did I get that right?"
 
-**If they say "just make it"**, or seem worn out by the questions, stop asking. Use what you have and gentle, sensible guesses, say in one line what you guessed, and make the card. Skip the yes, and the birthday too if you don't have it.
+**If they say "just make it"**, or seem worn out by the questions, stop asking. Use what you have and gentle, sensible guesses, say in one line what you guessed, and make the card. Skip the yes, and the birthday too if you don't have it. Only one question can't be skipped: for a weight, food or body goal, ask about their health first.
 
 **If they already have a plan**, build around it. Don't replace it. Use fewer steps for making a plan, and more for starting it, sticking with it and adjusting it.
 
@@ -156,7 +156,7 @@ They say one sentence, like "I ran with a friend and picked a race. Update my ca
 
    The color stays the same on every picture of a card. Change it with `--color` only if they ask. Change a step's words with `--change "6.1=New words"`, and take back a mistake with `--undo "2.3"`. If the script says the picture has no words stored in it, read the squares from the picture: the words, which are filled in, and which are outlined. Tell them what you read, ask for their birthday to get `order` from `pick.py`, and write `card.json` again with `"done": ["6.1", "3.1"]`.
 
-3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took. If they've agreed [dates on a calendar](#putting-steps-on-a-calendar), outline today's dated steps instead, `--next "5.1"`, or `--next none` on an empty day. The outlines aren't kept, so repeat `--next` when you draw a story or private picture.
+3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took. If they've agreed [dates for single steps](#putting-steps-on-a-calendar), outline today's dated steps instead, `--next "5.1"`, or `--next none` on an empty day. The outlines aren't kept, so repeat `--next` when you draw a story or private picture.
 
 **If they want to share it**, one friend is the best place to start: "Send it to one friend and tell them your next three." For a story, add `--shape story`. If the goal is private, `--private` draws the same card with every word hidden. Give that one another name, like `goal-card-private.png`, and tell them to keep the one with the words for next time. Never post it for them.
 

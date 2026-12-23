@@ -3,7 +3,7 @@
 **Don't know where to start? Start with three small things. Then show a friend.**
 
 <p align="center">
-  <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K 8+ weeks away and Finish your first 5K. Three are outlined with the words Start here: Walk for ten minutes; Pick 3 days to run; Take one full rest day.">
+  <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K 8+ weeks away and Finish your first 5K. Three are outlined with the words Start here: Walk for ten minutes; Pick 3 days to run; March in place 2 minutes.">
 </p>
 
 Big goals and New Year's resolutions are easy to set and hard to start. Tell your AI the goal, and it cuts it into 64 small steps on one card. They get you to the goal, and each row grows a small habit you can keep after.
@@ -50,7 +50,7 @@ Check all 64, and replace any that break these rules:
 - I can start it right away, without asking "which one?" So "Learn three chords", not "Go over the basics".
 - I can finish it. So "Walk 3 times this week", never "Walk every day", and "Put a water bottle on my desk", not "Drink a glass of water". Steps that take a week come in column 4 or later, and no more than two of them share a column.
 - It starts with a verb, has 30 characters or less and no long words, and isn't on the list twice.
-- If my goal is about weight, food or my body, every step is something I do, never pounds or calories, with no fasting or crash diets. Ask about my health first, tell me if it needs a doctor or more than one card, and steer me to strength or support if losing weight could hurt me.
+- If my goal is about weight, food or my body, every step is something I do, never pounds or calories, with no fasting or crash diets. Ask about my health first, even if I say "just make it". Tell me if it needs a doctor or more than one card, and steer me to strength or support if losing weight could hurt me.
 - It gives away nothing private, and names nobody, because I may share this.
 
 Then pick three steps from column 1 for me to do today. Don't let me choose. After that, offer to turn the practice into two or three repeating routines, at times that suit me, with an end date. Put them on my calendar if you can and I say yes. Otherwise write a simple weekly plan I can copy. If I ever say a step is too big, give me one that takes five minutes.
@@ -88,7 +88,7 @@ With the skill added, send your AI your last card with one sentence:
 You get today's card back, with those squares filled in and the next three outlined.
 
 <p align="center">
-  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Do 5 slow squats, Say “I’m a runner” aloud, Mark race day on calendar. A key at the bottom says which is which: Next up and Done.">
+  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Sign up for the race, Stretch calves after a run, Run-walk for 20 minutes. A key at the bottom says which is which: Next up and Done.">
 </p>
 
 - **One run can fill in several squares**, so three runs a week is plenty. The same goes for any practice.

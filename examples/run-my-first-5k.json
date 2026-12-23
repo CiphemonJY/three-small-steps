@@ -1,7 +1,7 @@
 {
   "goal": "Run my first 5K",
   "color": "green",
-  "order": [6, 3, 8, 5, 2, 7, 4, 1],
+  "order": [3, 6, 1, 4, 7, 2, 5, 8],
   "steps": [
     ["March in place 2 minutes", "Do 5 slow squats", "Do 10 slow squats", "Do 5 lunges on each leg", "Do 10 squats on 2 days", "Do 10 lunges on each leg", "Hold a 20-second plank", "20 squats, 15 lunges a leg"],
     ["Ask a friend to join you", "Walk with your friend", "Run-walk 10 min together", "Pick a weekly buddy day", "Do your buddy run", "Invite friends to cheer", "Run-walk 25 min together", "Run-walk 2 miles together"],
