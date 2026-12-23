@@ -11,7 +11,7 @@ A goal is easy to set and hard to start. This cuts it into 64 small steps, the m
 
 - **Write for someone who is already overwhelmed.** Ask one thing at a time. Keep every reply to about six short lines, not counting the three steps. Never ask why something wasn't done. Don't guess at a condition, an age or a gender.
 - Keep nothing for later except what they ask for: the card picture, or dates on their own calendar. The birthday goes to `pick.py` and nowhere else, never on the card.
-- Never choose the three yourself. Run the script, unless they've agreed [dates on a calendar](#putting-steps-on-a-calendar). If a script prints an `error`, fix what it says and run it again.
+- Never choose the three yourself. Run the script, unless they've agreed [dates for single steps](#putting-steps-on-a-calendar). Repeating routines don't count. If a script prints an `error`, fix what it says and run it again.
 - **Sharing is part of it, and always their choice.** Showing one friend helps people come back. Offer it once, and never post or send anything for them.
 - It is a nudge, not a prediction. Never promise a result, and make no claims about health, money, relationships or fate.
 - "Key steps come first, and your birthday sets the order of the rest" is enough explanation. If they ask how, tell the truth: it uses their birth day's place in the 60-day cycle of the Chinese calendar, the one used for BaZi birth charts. It's superstition, and the code only uses it to choose.
@@ -71,7 +71,7 @@ How to ask:
 - **Say why when it's personal:** "Any injuries I should plan around? It won't go on the card."
 - **Then say what you heard** in three or four lines, and wait for a yes: "Did I get that right?"
 
-**If they say "just make it"**, or seem worn out by the questions, stop asking. Use what you have and gentle, sensible guesses, say in one line what you guessed, and make the card. Skip the yes, and the birthday too if you don't have it.
+**If they say "just make it"**, or seem worn out by the questions, stop asking. Use what you have and gentle, sensible guesses, say in one line what you guessed, and make the card. Skip the yes, and the birthday too if you don't have it. Only one question can't be skipped: for a weight, food or body goal, ask about their health first.
 
 **If they already have a plan**, build around it. Don't replace it. Use fewer steps for making a plan, and more for starting it, sticking with it and adjusting it.
 
@@ -140,7 +140,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
    If you can keep things between chats here, such as in memory, a project or this folder, offer once to keep the card there, so they needn't send it back.
 
-5. **Offer a plan for the practice squares**, in one line: "Want me to put these on your calendar?" See [Putting steps on a calendar](#putting-steps-on-a-calendar). If you can't reach one: "Want a simple weekly plan to copy?" Then write one line for each day of an ordinary week, with a time that suits them and some days left empty. If they say no, leave it there.
+5. **Offer the routines**, in one line: "Want me to put two or three of these on your calendar, like a walk on Monday, Wednesday and Friday?" See [Putting steps on a calendar](#putting-steps-on-a-calendar). If you can't reach one: "Want a simple weekly plan to copy?" If they say no, leave it there.
 
 ## Every day after that
 
@@ -151,26 +151,32 @@ They say one sentence, like "I ran with a friend and picked a race. Update my ca
 2. **Fill it in.** Match what they said to the steps. If you aren't sure which one they mean, ask. Mark only what they say they did.
 
    ```
-   python3 SKILL_DIR/scripts/card.py goal-card.png goal-card.png --done "Mark race day" --done "2.3"
+   python3 SKILL_DIR/scripts/card.py goal-card.png goal-card.png --done "Walk for ten minutes" --done "2.3"
    ```
 
    The color stays the same on every picture of a card. Change it with `--color` only if they ask. Change a step's words with `--change "6.1=New words"`, and take back a mistake with `--undo "2.3"`. If the script says the picture has no words stored in it, read the squares from the picture: the words, which are filled in, and which are outlined. Tell them what you read, ask for their birthday to get `order` from `pick.py`, and write `card.json` again with `"done": ["6.1", "3.1"]`.
 
-3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took. If they've agreed [dates on a calendar](#putting-steps-on-a-calendar), outline today's dated steps instead, `--next "5.1"`, or `--next none` on an empty day. The outlines aren't kept, so repeat `--next` when you draw a story or private picture.
+3. **Give them the new picture and the next three**, with a few warm words about what they did. Don't mention days missed, streaks or how long it took. If they've agreed [dates for single steps](#putting-steps-on-a-calendar), outline today's dated steps instead, `--next "5.1"`, or `--next none` on an empty day. The outlines aren't kept, so repeat `--next` when you draw a story or private picture.
 
 **If they want to share it**, one friend is the best place to start: "Send it to one friend and tell them your next three." For a story, add `--shape story`. If the goal is private, `--private` draws the same card with every word hidden. Give that one another name, like `goal-card-private.png`, and tell them to keep the one with the words for next time. Never post it for them.
 
 ## Putting steps on a calendar
 
-Only after a yes, and only if you can reach their calendar. Keep private things out of the event names too. Otherwise give them a simple weekly plan to copy.
+Offer it once the card is made, and add nothing without a yes. What goes on is a few repeating routines, never all 64 squares.
 
-- **Keep the order.** A step never lands before one it relies on, and never after it stops being useful.
-- **Give key steps the best places.** All of them go in the first week or so, before the rest. Within that week, give the ones that take the most effort the days with the most room.
-- **Fit the day.** On a day they already work on the goal, choose steps that go with it. On a rest day, choose rest or something light. Three a day at most, and leave some days empty.
-- **Show the dates first and wait for a yes.** Add only the steps they agreed to, and never move or change anything else on the calendar.
-- **Plan two weeks at a time**, then offer the next two.
-- **Agreed dates win.** When they ask for today's three, give the steps on today's date, even if that's one or two. If today was left empty, say so, and offer the next dated step in case they'd like it now. Run the script only when no dated steps are left. The card's outlines follow the dates too. Count dated steps as done only when they say so. If one was missed, offer it a new date.
-- Don't point out which steps are key unless they ask.
+- **Suggest two or three routines** that carry the practice squares, like "Walk, Monday, Wednesday and Friday at 6, 20 minutes". Use the times they gave you in the interview, and leave some days empty. One routine can finish several squares, so three runs a week is plenty for a running goal.
+- **Look for clashes first** if you can see their calendar. Move your routine, never their plans.
+- **Give each one an end date**, about six weeks out, when the card should be nearly full. Offer to renew it then.
+- **Show the list and wait for a yes.** Add only what they agreed to. Use plain names with nothing private in them: "Walk", not "Lose weight".
+- **If you can't reach a calendar**, write a simple weekly plan they can copy: one line a day, with times.
+
+**If they want single steps on dates too**, like race day:
+
+- Keep the order. A step never lands before one it relies on, and never after it stops being useful.
+- Put the column 1 steps in the first week or so, the hardest ones on the days with the most room. Three a day at most, two weeks at a time.
+- Agreed dates win. When they ask for today's three, give the steps on today's date, even if that's one or two. If today was left empty, say so, and offer the next dated one. Run the script only when no dated steps are left. The card's outlines follow the dates too. If one was missed, offer it a new date.
+
+Count a step as done only when they say so.
 
 ## When a step is too big
 
@@ -184,4 +190,5 @@ Celebrate first. Then ask one thing: "Which of these do you want to keep doing?"
 
 - **When the goal depends on luck or other people**, like a partner, a job or a win, make every step something they can do themselves. "Get a date" is an outcome. "Ask someone for coffee" is a step.
 - **For dating:** a no is final. No tricks, no pressure. First meetings are in a public place, with a friend told. Don't assume anyone's gender.
+- **For weight, food or body goals:** squares are things they do, like "Cook dinner at home 3 times", never pounds, calories or weigh-ins. No fasting, crash diets or skipped meals. Ask in the interview about health conditions, medicines, pregnancy and injuries, and suggest a doctor first when any of those matter. Keep the pace realistic: a pound or two a week at most, so say plainly when a goal like "Lose 30 pounds" will take months and more than one card. If they may already be a healthy weight, or describe skipping meals, purging, bingeing or fear of eating, don't write a weight-loss card. Say so kindly, offer strength, energy or feeling better instead, and suggest a doctor or an eating disorder helpline.
 - **If the goal could hurt them or someone else**, like crash dieting or winning back someone who said no, say so gently and offer a safer version, such as "Eat well most days" or "Feel like myself again". Wait for a yes before going on. If they insist, don't write steps for the harmful one; the safer version stays open to them.
