@@ -263,7 +263,10 @@ class Page(unittest.TestCase):
         with open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8") as f:
             cls.page = f.read()
 
-    def test_same_fonts_and_colors(self):
+    def test_same_fonts_colors_and_message(self):
+        message = re.search(r'id="message">(.*?)</script>', self.page, re.S).group(1)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            self.assertIn(message.replace("{goal}", "run my first 5K"), f.read())
         for weight in ("regular", "bold"):
             with open(os.path.join(ROOT, "skills", "three-small-steps", "scripts", f"font_{weight}.txt"), encoding="ascii") as f:
                 self.assertIn("".join(f.read().split()), self.page)
