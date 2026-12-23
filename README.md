@@ -69,7 +69,7 @@ With the skill added, send your AI your last card with one sentence:
 You get today's card back, with those squares filled in and the next three outlined.
 
 <p align="center">
-  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day.">
+  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day. A key at the bottom says which is which: Next up and Done.">
 </p>
 
 - **Keep the newest picture.** Your card is the memory, so the last one is all your AI needs. In the same chat, you don't even need to send it.
