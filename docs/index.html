@@ -78,7 +78,7 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
   <div id="make" class="two">
     <div>
       <h1>Start with three small things.</h1>
-      <p>Turn your goal into a card of 64 small steps. You do three a day. This page makes the picture, and your AI app writes the steps.</p>
+      <p>Turn your goal into a card of 64 small steps. You do three a day, each one just once. This page makes the picture, and your AI app writes the steps.</p>
       <div id="old" hidden><p>A new card takes the place of the one you have, so save its picture first.</p><button id="back" class="quiet">Go back to my card</button></div>
     </div>
     <div class="picture"><canvas id="example" role="img" aria-label="An example goal card headed 64 small steps to Run my first 5K, a few days in. Fourteen of its 64 squares are filled in, marked Done, and three are outlined, marked Next up."></canvas></div>
@@ -117,6 +117,7 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
     <div>
       <section>
         <h1 id="heading" tabindex="-1">Your three for today</h1>
+        <p class="soft" id="once">Do each one once. If it feels good, keep it up.</p>
         <ul id="three"></ul>
         <p id="cheer" role="status" style="margin-top:14px"></p>
         <button id="more" class="quiet" hidden>Give me three more</button>
@@ -173,7 +174,7 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
 
 First, tell me in two lines what you already know about me that could help, so I can correct it, and wait for my answer. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
 
-Then cut my goal into 64 small steps that fit me: 8 areas with 8 steps each. The areas are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. Step 1 of each area is its key step. I'll do step 1 of every area before step 2 of any, and so on, so no step may need one with the same step number or a later one. Each step starts with a verb, is under 30 characters with no long words, is small enough for an ordinary day, and sounds like something I'd be glad to do. No two are the same. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
+Then cut my goal into 64 small steps that fit me: 8 areas with 8 steps each. The areas are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. Step 1 of each area is its key step. I'll do step 1 of every area before step 2 of any, and so on, so no step may need one with the same step number or a later one. Each step starts with a verb, is under 30 characters with no long words, is something I do once and small enough for an ordinary day, and sounds like something I'd be glad to do. No two are the same. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
 
 Write them in one code block that I can copy. Its first line is "Goal: " and my goal in a few words. Then come 64 lines, each with the area, a dot, the step number and the step, like this:
 1.1 Walk for ten minutes
@@ -228,7 +229,7 @@ function readList(text) {
   text.split(/\r?\n/).forEach((line, n) => {
     const g = line.match(/^[\s>*_`#"-]*(?:(?:my )?goal|objetivo|meta|objectif|ziel|\u76ee\u6a19|\u76ee\u6807)[\s*_]*[:\uff1a][\s*_]*(.+?)[\s*_`"]*$/i);
     if (g) return goals.push([n, tidy(g[1])]);
-    const s = line.match(/^[\s>*_`|#-]*([1-8])\s?[.,]\s?([1-8])(?!\d)[\s.:)*_`|\u2013\u2014-]+(.+?)[\s*_`|]*$/);
+    const s = line.match(/^[\s>*_`|#\u2022-]*([1-8])\s?[.,]\s?([1-8])(?!\d)[\s.:)*_`|\u2013\u2014-]+(.+?)[\s*_`|]*$/);
     if (s) return found.push({r: s[1] - 1, c: s[2] - 1, words: tidy(s[3]), n});
     const cells = line.replace(/^\s*\||\|\s*$/g, "").split(/\||\t/).map(c => tidy(c.replace(/\*\*|`/g, "")));
     if (cells.length >= 8 && cells.length <= 10 && cells.slice(-8).every(c => /[^\s\d:.-]/.test(c) && !/^col(umn)?\b.*\d$/i.test(c))) table.push(cells.slice(-8));
@@ -407,7 +408,7 @@ function show() {
     return el("li", {}, tick, ...(done ? [] : [el("button", {className: "quiet", textContent: "Too big?", ariaLabel: `Too big? ${words(card, x)}`, onclick: () => change(x, true)})]));
   })));
   $("cheer").textContent = all ? "Look at that card. Show someone." : left ? "" : "That's today done. Show a friend, then come back tomorrow.";
-  $("more").hidden = all || left > 0;
+  $("more").hidden = all || left > 0; $("once").hidden = all;
   const at = draw($("live"), card), pct = (n, of) => `${n / of * 100}%`;
   if (!$("squares").children.length) $("squares").append(...EIGHT.flatMap(r => EIGHT.map(c => {
     const b = el("button", {onclick: () => toggle(`${r}.${c}`)}); b.dataset.square = `${r}.${c}`; return b;

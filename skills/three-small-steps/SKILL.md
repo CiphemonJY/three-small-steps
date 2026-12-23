@@ -41,7 +41,7 @@ It prints the order of the rows, and the next three squares. Square 6.1 is row 6
 > 2. Say hi to someone new
 > 3. Take yourself somewhere fun
 >
-> If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
+> You only do each one once. If one feels too big, tell me and I'll make it smaller. Want your goal card, with all 64 steps, as a picture?
 
 If they asked for a card in the first place, don't ask again. Show the three, then make it.
 
@@ -86,7 +86,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
 **Every step helps with this goal, and a stranger reading the goal and that one square would see how.** Bend the row to fit the goal, never the other way round. For "Run my first 5K", row 8 is "Put your legs up", not "Read for fun". For "Save for a trip", row 1 is "Cook dinner at home", not "Stretch your back". If the goal itself is broad, like "Improve my life", everyday steps such as calling a friend or going to bed on time do fit.
 
-**One-time steps fill the card better than routines.** For something that repeats, like a workout or a class, use one square to set it up and one or two to build on it, like "Finish week one".
+**One-time steps fill the card better than routines.** For something that repeats, like a workout or a class, use one square to set it up and one or two to build on it, like "Finish week one". Word everyday steps so it's plain that once is enough: "Go to bed by ten tonight", not "Sleep well".
 
 **A good step** starts with a verb, fits a small square (about 22 characters, 30 at most, no word over 11 letters), is small enough for an ordinary day, and is clearly done or not done. No emoji. No two the same or nearly the same. Make it warm and plain, something they'd be glad to do: "Catch up with a friend", not "Have a friend check in on you".
 
@@ -115,7 +115,7 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
    If it says a step is too long, shorten that step. If Pillow is missing and you can't install it, or you can't run code or hand over a file here, say so plainly: "I can't make a picture here, so here's your card to copy." Then show the 64 steps as a table of 8 rows.
 
-4. **Look at the picture**, if you can, then give it to them as a file they can save. Say: "Here's your goal card. Save it, and show one friend if you like. When you finish something, send it back and tell me what you did, and I'll fill it in."
+4. **Look at the picture**, if you can, then give it to them as a file they can save. Say: "Here's your goal card. Each square is something you do once, three different ones a day. If one feels good, keep it up. Save it, and show one friend if you like. When you finish something, send it back and tell me what you did, and I'll fill it in."
 
    If you can keep things between chats here, such as in memory, a project or this folder, offer once to keep the card there, so they needn't send it back.
 
