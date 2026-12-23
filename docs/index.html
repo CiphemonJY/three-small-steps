@@ -563,14 +563,15 @@ $("close").onclick = () => $("out").close();
 
 // A repeating time for a calendar. Google's phone app can't open calendar files, so it gets a link instead.
 const DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], two = n => String(n).padStart(2, "0");
-const stamp = d => `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}T${two(d.getHours())}${two(d.getMinutes())}00`;
+const stamp = d => `${d.getUTCFullYear()}${two(d.getUTCMonth() + 1)}${two(d.getUTCDate())}T${two(d.getUTCHours())}${two(d.getUTCMinutes())}00`;
 // Times have no zone on them, so they mean the clock where the person is, and stay put when the clocks change.
+// The sums are done in UTC only because no day there has a missing or extra hour.
 function routine(what, days, time, minutes, weeks, now = new Date()) {
   if (!days.length || !/^\d\d:\d\d$/.test(time)) return null;
-  const [h, m] = time.split(":").map(Number), at = (n, extra = 0) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, h, m + extra);
+  const [h, m] = time.split(":").map(Number), at = (n, extra = 0) => new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + n, h, m + extra));
   let first = 1; // from tomorrow, on the first day they picked
-  while (!days.includes(DAYS[at(first).getDay()])) first++;
-  const last = new Date(now.getFullYear(), now.getMonth(), now.getDate() + first + weeks * 7 - 1, 23, 59);
+  while (!days.includes(DAYS[at(first).getUTCDay()])) first++;
+  const last = at(first + weeks * 7 - 1);
   return {what: tidy(what) || "My three small steps", start: at(first), end: at(first, minutes), last, rule: `RRULE:FREQ=WEEKLY;BYDAY=${DAYS.filter(d => days.includes(d)).join(",")};COUNT=${days.length * weeks}`};
 }
 function calendarFile(r, id) {
@@ -593,8 +594,9 @@ function googleLink(r) {
 }
 const planned = () => routine($("what").value, [...$("days").children].filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.day), $("time").value, +$("minutes").value, +$("weeks").value);
 function showPlan() {
-  const r = planned(), date = d => d.toLocaleDateString("en", {weekday: "long", month: "long", day: "numeric"});
-  $("when").textContent = r ? `Starts ${date(r.start)}. Ends by ${date(r.last)}.` : "Pick at least one day and a time.";
+  const r = planned(), date = d => d.toLocaleDateString("en", {weekday: "long", month: "long", day: "numeric", timeZone: "UTC"});
+  const when = r ? `Starts ${date(r.start)}. Ends by ${date(r.last)}.` : "Pick at least one day and a time.";
+  if ($("when").textContent !== when) $("when").textContent = when;
   $("added").textContent = "";
   $("ics").disabled = !r; $("google").setAttribute("aria-disabled", !r);
   if (r) $("google").href = googleLink(r); else $("google").removeAttribute("href");
@@ -605,9 +607,10 @@ $("days").append(...[1, 2, 3, 4, 5, 6, 0].map(n => {
   b.dataset.day = DAYS[n]; b.setAttribute("aria-pressed", [1, 3, 5].includes(n)); return b;
 }));
 for (const id of ["what", "time", "minutes", "weeks"]) $(id).oninput = showPlan;
-$("plan").ontoggle = $("google").onpointerdown = showPlan;
+$("plan").ontoggle = $("google").onclick = showPlan;
 $("ics").onclick = () => {
-  const r = planned(); if (!r) return showPlan();
+  showPlan();
+  const r = planned(); if (!r) return;
   const url = URL.createObjectURL(new File([calendarFile(r, crypto.randomUUID())], "my-routine.ics", {type: "text/calendar"}));
   el("a", {href: url, download: "my-routine.ics"}).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
