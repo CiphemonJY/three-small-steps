@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -251,6 +252,49 @@ class Package(unittest.TestCase):
             head = f.read().split("---")[1]
         self.assertEqual(re.search(r"^name: (.+)$", head, re.M).group(1), "three-small-steps")
         self.assertLess(len(re.search(r"^description: (.+)$", head, re.M).group(1)), 1024)
+
+
+class Page(unittest.TestCase):
+    """docs/index.html repeats a few things from the skill, and they have to stay the same."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8") as f:
+            cls.page = f.read()
+
+    def test_same_fonts_and_colors(self):
+        for weight in ("regular", "bold"):
+            with open(os.path.join(ROOT, "skills", "three-small-steps", "scripts", f"font_{weight}.txt"), encoding="ascii") as f:
+                self.assertIn("".join(f.read().split()), self.page)
+        for name, colors in card.COLORS.items():
+            self.assertIn(f"  {name}: {json.dumps(list(colors))},", self.page)
+
+    def test_loads_nothing_from_elsewhere(self):
+        self.assertIn("default-src 'none'", self.page)
+        self.assertNotRegex(self.page, r"<link|<script[^>]* src|<img[^>]* src|@import|fetch\(|XMLHttpRequest|sendBeacon")
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
+    def test_same_order_and_reads_lists(self):
+        days = ["1900-01-01", "1969-07-20", "1990-05-20", "1999-12-31", "2000-01-01", "2000-02-29", "2024-12-31"]
+        steps = EXAMPLE["steps"]
+        block = "```\nGoal: Run my first 5K\n" + "\n".join(f"{r}.{c} {s}" for r, row in enumerate(steps, 1) for c, s in enumerate(row, 1)) + "\n```"
+        bold = "\n".join(f"- **{r}.{c}** \u2013 {s}" for r, row in enumerate(steps, 1) for c, s in enumerate(row, 1))
+        table = "| Area | " + " | ".join(f"Column {n}" for n in range(1, 9)) + " |\n" + "|---" * 9 + "|\n"
+        table += "\n".join(f"| {r} | " + " | ".join(row) + " |" for r, row in enumerate(steps, 1))
+        areas = re.sub(r"(?m)^(\d)\.1 ", r"\nArea \1\n\1.1 ", block.replace("4.4 Say", "4.4 Old words\n4.4 Say"))
+        remarks = "Goal: here is your plan!\n1.1 is where to start.\n" + areas + "\n1.1 and 2.1 are your key steps.\nGoal: have fun"
+        remarks += "\n3.4 and 7.7 were wrong, sorry!\n1.1 This is the first thing you should do tomorrow morning."
+        code = self.page[self.page.index("const tidy ="):self.page.index("// A card someone opens")]
+        code = "const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];" + code + f"""
+        const [days, lists, card] = {json.dumps([days, [block, bold, table, remarks], card.check({**EXAMPLE, "done": ["6.1", "3.1", "8.1", "5.1"]})])};
+        console.log(JSON.stringify([days.map(rowOrder), lists.map(readList), nextThree(card), problemWith(readList("hello").steps)]))"""
+        orders, lists, three, problem = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(orders, [pick.row_order(date.fromisoformat(d)) for d in days])
+        for got in lists:
+            self.assertEqual(got["steps"], card.check(EXAMPLE)["steps"])
+        self.assertEqual([lists[0]["goal"], lists[3]["goal"]], ["Run my first 5K"] * 2)
+        self.assertEqual(three, ["2.1", "7.1", "4.1"])
+        self.assertIn("couldn't find", problem)
 
 
 if __name__ == "__main__":
