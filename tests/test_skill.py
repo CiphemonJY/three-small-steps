@@ -74,7 +74,7 @@ class Pick(unittest.TestCase):
         while len(done) < 64:
             done += pick.next_three(dob, done)
         words = [EXAMPLE["steps"][r - 1][c - 1] for r, c in done]
-        for early, late in [("Pick a 5K 8+ weeks away", "Sign up for the race"), ("Sign up for the race", "Mark race day"), ("Mark race day", "Pack your race bag")]:
+        for early, late in [("Pick a 5K 8+ weeks away", "Sign up for the race"), ("Sign up for the race", "Mark race day on calendar"), ("Mark race day on calendar", "Pack race shoes and water")]:
             self.assertLess(words.index(early), words.index(late))
         self.assertEqual(EXAMPLE["order"], pick.row_order(dob))
 
