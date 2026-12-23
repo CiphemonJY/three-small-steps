@@ -163,7 +163,8 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
             <div><label for="weeks">For</label><select id="weeks"><option value="4">4 weeks</option><option value="6" selected>6 weeks</option><option value="8">8 weeks</option></select></div>
           </div>
           <p id="when" class="soft" role="status" style="margin-top:14px"></p>
-          <a id="google" class="button main" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <a id="google" aria-describedby="gives" class="button main" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <p id="gives" class="soft" style="margin:8px 0 0">This gives Google the name, days, times and number of weeks above, plus your time zone.</p>
           <button id="ics" class="main">Apple, Outlook and others</button>
           <p id="added" class="soft" role="status" style="margin-top:12px"></p>
           <p class="soft">Google Calendar opens with this filled in. Check that it says it repeats, then save. The other button gives you a calendar file: open it and choose Add. Google's phone app can't open that file, so use its own button.</p>
