@@ -98,12 +98,12 @@ There are 8 rows, one for each area, and 8 columns. In every row, "it" is the go
 
 **Each row grows one small habit that serves the goal**, so the habits stay when they get there. Most squares are real practice, not picking or planning. Start small enough for anyone, come back to the same few basics, a little harder each time, and end with something that takes real effort:
 
-> Put shoes by the door · Walk for five minutes · Walk for ten minutes · Walk 3 times this week · Walk with a friend · Walk up a hill · Walk 5 times this week · Walk for an hour
+> Put shoes by the door · Walk for five minutes · Walk for ten minutes · Walk 3 times this week · Walk for 20 minutes · Walk up a hill · Walk 5 times this week · Walk for 45 minutes
 
 - **They can start any square right away**, without asking "which one?" or "what does that mean?". Name the real skill, project or place: "Learn three chords", not "Go over the basics". Use what you know about them, or make a sensible pick they can swap.
 - **At most two squares in a row are for choosing or setting up**, not counting one-time jobs. "Pick a skill" isn't needed when you can name it.
 - **Raise it gently**, so it stays safe for a beginner: no big jumps, and real rest for anything physical.
-- **Every square can be finished.** "Walk 3 times this week", never "Walk every day". For something so small that once changes nothing, set it up instead: "Keep water on your desk", not "Drink a glass of water".
+- **Every square can be finished.** "Walk 3 times this week", never "Walk every day". For something so small that once changes nothing, set it up instead: "Put water on your desk", not "Drink a glass of water".
 - **One-time jobs the goal needs**, like signing up for a race, go in the column where they're useful. A row may be mostly these when the goal calls for it. If the goal has a finish, like a race, it goes in column 8.
 - **Squares that take a week go in columns 4 to 8, at most two in a column**: "Walk 3 times this week", "5 nights in bed on time". They stay open for days while the other steps move on. One in a row is plenty, and some rows need none. Only the habit the goal depends on most gets a second, harder one.
 

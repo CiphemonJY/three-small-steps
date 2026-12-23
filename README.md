@@ -43,12 +43,12 @@ Then tell me what you heard in a few lines, and wait for me to say it's right. I
 
 Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. Column 1 has the key steps, and no step may need one from its own column or a later one.
 
-Each row grows one small habit that serves my goal, so the habits stay when I get there. Most steps are real practice, not picking or planning. Start small enough for anyone, come back to the same few basics, a little harder each time, and end with something that takes real effort but is safe for a beginner. For example: Put shoes by the door, Walk for five minutes, Walk for ten minutes, Walk 3 times this week, Walk with a friend, Walk up a hill, Walk 5 times this week, Walk for an hour. One-time jobs my goal needs, like signing up for a race, go where they're useful.
+Each row grows one small habit that serves my goal, so the habits stay when I get there. Most steps are real practice, not picking or planning. Start small enough for anyone, come back to the same few basics, a little harder each time, and end with something that takes real effort but is safe for a beginner. For example: Put shoes by the door, Walk for five minutes, Walk for ten minutes, Walk 3 times this week, Walk for 20 minutes, Walk up a hill, Walk 5 times this week, Walk for 45 minutes. One-time jobs my goal needs, like signing up for a race, go where they're useful. If my goal has a finish, like race day, it goes in column 8.
 
 Check all 64, and replace any that break these rules:
 - A stranger would see how it helps with my goal.
 - I can start it right away, without asking "which one?" So "Learn three chords", not "Go over the basics".
-- I can finish it. So "Walk 3 times this week", never "Walk every day", and "Keep water on my desk", not "Drink a glass of water". Steps that take a week come in column 4 or later, and no more than two of them share a column.
+- I can finish it. So "Walk 3 times this week", never "Walk every day", and "Put a water bottle on my desk", not "Drink a glass of water". Steps that take a week come in column 4 or later, and no more than two of them share a column.
 - It starts with a verb, has 30 characters or less and no long words, and isn't on the list twice.
 - It gives away nothing private, and names nobody, because I may share this.
 
