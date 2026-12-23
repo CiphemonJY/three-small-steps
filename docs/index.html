@@ -201,7 +201,7 @@ let state = null;   // {card, today: {date, squares}}
 let editing = null; // the square whose words are being changed
 
 // No emoji: the skill's font can't draw them, and it has to be able to open these cards.
-const tidy = s => String(s).replace(/[\p{Emoji_Presentation}\p{Emoji_Modifier}\u2600-\u27bf\u200d\ufe0f]/gu, "").replace(/'/g, "\u2019").replace(/\s+/g, " ").trim();
+const tidy = s => String(s).replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\u200d\ufe0f\u20e3]/gu, "").replace(/'/g, "\u2019").replace(/\s+/g, " ").trim();
 const words = (card, square) => card.steps[square[0] - 1][square[2] - 1];
 
 // The same rules as pick.py: the birthday orders the eight rows, and the next three are the
@@ -226,23 +226,25 @@ function nextThree(card) {
 function readList(text) {
   const table = [], goals = [], found = [];
   text.split(/\r?\n/).forEach((line, n) => {
-    const g = line.match(/^[\s>*_`#"-]*(?:my )?goal[\s*_]*:[\s*_]*(.+?)[\s*_`"]*$/i);
+    const g = line.match(/^[\s>*_`#"-]*(?:(?:my )?goal|objetivo|meta|objectif|ziel|\u76ee\u6a19|\u76ee\u6807)[\s*_]*[:\uff1a][\s*_]*(.+?)[\s*_`"]*$/i);
     if (g) return goals.push([n, tidy(g[1])]);
     const s = line.match(/^[\s>*_`|#-]*([1-8])\s?[.,]\s?([1-8])(?!\d)[\s.:)*_`|\u2013\u2014-]+(.+?)[\s*_`|]*$/);
     if (s) return found.push({r: s[1] - 1, c: s[2] - 1, words: tidy(s[3]), n});
     const cells = line.replace(/^\s*\||\|\s*$/g, "").split(/\||\t/).map(c => tidy(c.replace(/\*\*|`/g, "")));
     if (cells.length >= 8 && cells.length <= 10 && cells.slice(-8).every(c => /[^\s\d:.-]/.test(c) && !/^col(umn)?\b.*\d$/i.test(c))) table.push(cells.slice(-8));
   });
-  // Leaves out remarks about the list, like "1.1 and 2.1 are your key steps" or "1.1 is a good start".
-  const list = found.filter(s => !/\b[1-8]\.[1-8]\b|^(and|or|is|are|was|were|to|through|has)\b/i.test(s.words));
-  const start = list.findLast(s => !s.r && !s.c)?.n ?? Infinity;
-  const goal = (goals.findLast(g => g[0] < start) || goals[0] || [0, ""])[1];
-  if (list.length < 8 && table.length >= 8) return {goal, steps: table.slice(-8)};
-  // The last one wins, so a corrected step can go below the list. A whole sentence only fills an empty square.
-  const steps = EIGHT.map(() => EIGHT.map(() => "")), sentence = s => s.words.length > 40 && /[.!?]$/.test(s.words);
-  for (const s of list) if (s.words && !sentence(s)) steps[s.r][s.c] = s.words;
-  for (const s of list) steps[s.r][s.c] ||= s.words;
-  return {goal, steps};
+  if (found.length < 8 && table.length >= 8) return {goal: (goals[0] || [0, ""])[1], steps: table.slice(-8)};
+  // A line belongs to the list when the step before or after it is there too. The last list wins.
+  // Any other line, like "1.1 is a good start" or a missing step pasted below, only fills a gap or replaces a repeat.
+  const place = s => s ? s.r * 8 + s.c : NaN;
+  const [list, others] = [true, false].map(want => found.filter((s, i) => (place(found[i - 1]) === place(s) - 1 || place(found[i + 1]) === place(s) + 1) === want));
+  const steps = EIGHT.map(() => EIGHT.map(() => ""));
+  for (const s of list) steps[s.r][s.c] = s.words;
+  const all = steps.flat().map(w => w.toLowerCase()), fill = new Map();
+  for (const s of others) if (!steps[s.r][s.c] || all.filter(w => w === steps[s.r][s.c].toLowerCase()).length > 1) fill.set(place(s), s);
+  for (const s of fill.values()) steps[s.r][s.c] = s.words;
+  const start = list.findLast(s => !place(s))?.n ?? Infinity;
+  return {goal: (goals.findLast(g => g[0] < start) || goals[0] || [0, ""])[1], steps};
 }
 function problemWith(steps) {
   const missing = [], seen = new Map(), twice = [];
