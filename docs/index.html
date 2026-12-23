@@ -6,7 +6,7 @@
 <!-- This page can't contact anything: the next line has the browser block it. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src blob: data:; form-action 'none'; base-uri 'none'">
 <title>Three Small Steps</title>
-<meta name="description" content="Turn any goal into a card of 64 small steps. Do three today. Then show a friend. Free, and nothing you type leaves your phone.">
+<meta name="description" content="Turn any goal into a card of 64 small steps. Do three today. Then show a friend. Free, with nothing to install.">
 <meta property="og:title" content="Three Small Steps">
 <meta property="og:description" content="Don't know where to start? Start with three small things. Then show a friend.">
 <meta property="og:image" content="https://ciphemonjy.github.io/three-small-steps/preview.png">
@@ -64,6 +64,12 @@ canvas{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1
 #colors button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
 .checks label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:400}
 .checks input{width:22px;min-height:22px;height:22px;accent-color:var(--fill);flex:none}
+fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:700;padding:0;margin-bottom:6px}
+#days{display:flex;flex-wrap:wrap;gap:6px}#days button{flex:1 1 44px;padding:12px 0;font-size:15px;border-color:var(--line);background:#fff}
+#days button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.pair{display:flex;flex-wrap:wrap;gap:0 12px}.pair>*{flex:1 1 130px}
+select{width:100%;font:400 16px/1.4 Card,system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:11px;min-height:48px}
+#google[aria-disabled=true]{opacity:.5}
 dialog{border:0;padding:16px;width:min(100%,520px);max-width:100%;max-height:100%;margin:auto;background:var(--paper);color:var(--ink);overflow:auto}
 dialog::backdrop{background:rgb(44 42 38/.75)}
 dialog img{display:block;max-width:100%;max-height:62vh;margin:0 auto 14px;-webkit-touch-callout:default}
@@ -145,6 +151,27 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
       </section>
 
       <section>
+        <h2>Make time for it</h2>
+        <p>Put a repeating time on your calendar. It stops by itself after a few weeks.</p>
+        <details id="plan"><summary>Add to my calendar</summary>
+          <label for="what">What you'll do</label>
+          <input id="what" maxlength="80" autocomplete="off" value="My three small steps">
+          <fieldset><legend>Which days</legend><div id="days"></div></fieldset>
+          <div class="pair">
+            <div><label for="time">Start time</label><input id="time" type="time" value="18:00"></div>
+            <div><label for="minutes">How long</label><select id="minutes"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select></div>
+            <div><label for="weeks">For</label><select id="weeks"><option value="4">4 weeks</option><option value="6" selected>6 weeks</option><option value="8">8 weeks</option></select></div>
+          </div>
+          <p id="when" class="soft" role="status" style="margin-top:14px"></p>
+          <a id="google" class="button main" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <button id="ics" class="main">Apple, Outlook and others</button>
+          <p id="added" class="soft" role="status" style="margin-top:12px"></p>
+          <p class="soft">Google Calendar opens with this filled in. Check that it says it repeats, then save. The other button gives you a calendar file: open it and choose Add. Google's phone app can't open that file, so use its own button.</p>
+          <p class="soft">Look for clashes first, because this page can't see your calendar. Two or three routines are plenty.</p>
+        </details>
+      </section>
+
+      <section>
         <h2>Color</h2>
         <div id="colors"></div>
         <label for="title">Title on the card</label>
@@ -159,7 +186,7 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
   </div>
 
   <footer>
-    <p>Free, with nothing to buy. Nothing you type here is sent anywhere.</p>
+    <p>Free, with nothing to buy. Nothing you type here is sent anywhere, unless you tap the Google Calendar button. That gives Google the one event you filled in.</p>
     <p><a href="https://github.com/CiphemonJY/three-small-steps">See how it works on GitHub</a>, or add the skill to your AI and skip the pasting.</p>
   </footer>
 </main>
@@ -533,6 +560,59 @@ $("share").onclick = async () => {
   try { await navigator.share({files: [made]}); } catch (e) { if (e.name !== "AbortError") $("how").textContent = "Sharing didn't work here. Press and hold the picture to save it."; }
 };
 $("close").onclick = () => $("out").close();
+
+// A repeating time for a calendar. Google's phone app can't open calendar files, so it gets a link instead.
+const DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], two = n => String(n).padStart(2, "0");
+const stamp = d => `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}T${two(d.getHours())}${two(d.getMinutes())}00`;
+// Times have no zone on them, so they mean the clock where the person is, and stay put when the clocks change.
+function routine(what, days, time, minutes, weeks, now = new Date()) {
+  if (!days.length || !/^\d\d:\d\d$/.test(time)) return null;
+  const [h, m] = time.split(":").map(Number), at = (n, extra = 0) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n, h, m + extra);
+  let first = 1; // from tomorrow, on the first day they picked
+  while (!days.includes(DAYS[at(first).getDay()])) first++;
+  const last = new Date(now.getFullYear(), now.getMonth(), now.getDate() + first + weeks * 7 - 1, 23, 59);
+  return {what: tidy(what) || "My three small steps", start: at(first), end: at(first, minutes), last, rule: `RRULE:FREQ=WEEKLY;BYDAY=${DAYS.filter(d => days.includes(d)).join(",")};COUNT=${days.length * weeks}`};
+}
+function calendarFile(r, id) {
+  const fold = line => { // no line may be longer than 75 bytes
+    let out = "", size = 0;
+    for (const c of line) {
+      const n = new TextEncoder().encode(c).length;
+      if (size + n > 74) { out += "\r\n "; size = 1; }
+      out += c; size += n;
+    }
+    return out;
+  };
+  const what = r.what.replace(/[\\;,]/g, "\\$&"), made = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Three Small Steps//EN", "BEGIN:VEVENT", `UID:${id}`, `DTSTAMP:${made}`, `DTSTART:${stamp(r.start)}`, `DTEND:${stamp(r.end)}`, r.rule,
+    `SUMMARY:${what}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${what}`, "TRIGGER:PT0S", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].map(fold).join("\r\n");
+}
+function googleLink(r) {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return "https://calendar.google.com/calendar/render?" + new URLSearchParams({action: "TEMPLATE", text: r.what, dates: `${stamp(r.start)}/${stamp(r.end)}`, ...(zone && {ctz: zone}), recur: r.rule});
+}
+const planned = () => routine($("what").value, [...$("days").children].filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.day), $("time").value, +$("minutes").value, +$("weeks").value);
+function showPlan() {
+  const r = planned(), date = d => d.toLocaleDateString("en", {weekday: "long", month: "long", day: "numeric"});
+  $("when").textContent = r ? `Starts ${date(r.start)}. Ends by ${date(r.last)}.` : "Pick at least one day and a time.";
+  $("added").textContent = "";
+  $("ics").disabled = !r; $("google").setAttribute("aria-disabled", !r);
+  if (r) $("google").href = googleLink(r); else $("google").removeAttribute("href");
+}
+$("days").append(...[1, 2, 3, 4, 5, 6, 0].map(n => {
+  const name = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][n];
+  const b = el("button", {type: "button", textContent: name.slice(0, 3), ariaLabel: name, onclick: () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); showPlan(); }});
+  b.dataset.day = DAYS[n]; b.setAttribute("aria-pressed", [1, 3, 5].includes(n)); return b;
+}));
+for (const id of ["what", "time", "minutes", "weeks"]) $(id).oninput = showPlan;
+$("plan").ontoggle = $("google").onpointerdown = showPlan;
+$("ics").onclick = () => {
+  const r = planned(); if (!r) return showPlan();
+  const url = URL.createObjectURL(new File([calendarFile(r, crypto.randomUUID())], "my-routine.ics", {type: "text/calendar"}));
+  el("a", {href: url, download: "my-routine.ics"}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  $("added").textContent = "Now open the file, in your downloads, and choose Add.";
+};
 
 showMessage();
 $("birthday").max = new Date().toISOString().slice(0, 10);
