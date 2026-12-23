@@ -200,7 +200,8 @@ const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];
 let state = null;   // {card, today: {date, squares}}
 let editing = null; // the square whose words are being changed
 
-const tidy = s => String(s).replace(/'/g, "\u2019").replace(/\s+/g, " ").trim();
+// No emoji: the skill's font can't draw them, and it has to be able to open these cards.
+const tidy = s => String(s).replace(/[\p{Emoji_Presentation}\p{Emoji_Modifier}\u2600-\u27bf\u200d\ufe0f]/gu, "").replace(/'/g, "\u2019").replace(/\s+/g, " ").trim();
 const words = (card, square) => card.steps[square[0] - 1][square[2] - 1];
 
 // The same rules as pick.py: the birthday orders the eight rows, and the next three are the
@@ -223,24 +224,24 @@ function nextThree(card) {
 
 // Reads the list an AI wrote: "1.1 Walk for ten minutes" on 64 lines, or a table of 8 rows by 8.
 function readList(text) {
-  const table = [], goals = [], runs = [[]];
+  const table = [], goals = [], found = [];
   text.split(/\r?\n/).forEach((line, n) => {
-    if (!line.trim()) return;
     const g = line.match(/^[\s>*_`#"-]*(?:my )?goal[\s*_]*:[\s*_]*(.+?)[\s*_`"]*$/i);
-    if (g) goals.push([n, tidy(g[1])]);
+    if (g) return goals.push([n, tidy(g[1])]);
     const s = line.match(/^[\s>*_`|#-]*([1-8])\s?[.,]\s?([1-8])(?!\d)[\s.:)*_`|\u2013\u2014-]+(.+?)[\s*_`|]*$/);
-    if (s) return runs.at(-1).push([s[1] - 1, s[2] - 1, tidy(s[3]), n]);
-    if (runs.at(-1).length) runs.push([]);
+    if (s) return found.push({r: s[1] - 1, c: s[2] - 1, words: tidy(s[3]), n});
     const cells = line.replace(/^\s*\||\|\s*$/g, "").split(/\||\t/).map(c => tidy(c.replace(/\*\*|`/g, "")));
     if (cells.length >= 8 && cells.length <= 10 && cells.slice(-8).every(c => /[^\s\d:.-]/.test(c) && !/^col(umn)?\b.*\d$/i.test(c))) table.push(cells.slice(-8));
   });
-  // The longest run of lines is the list. Anything else only fills its gaps, so a remark like "1.1 is a good start" can't replace a step.
-  runs.sort((a, b) => b.length - a.length);
-  const from = runs[0].length ? runs[0][0][3] : Infinity;
-  const goal = (goals.filter(g => g[0] < from).at(-1) || goals[0] || [0, ""])[1];
-  if (runs[0].length < 8 && table.length >= 8) return {goal, steps: table.slice(-8)};
-  const steps = EIGHT.map(() => EIGHT.map(() => ""));
-  for (const [r, c, words] of runs.flat()) steps[r][c] ||= words;
+  // Leaves out remarks about the list, like "1.1 and 2.1 are your key steps" or "1.1 is a good start".
+  const list = found.filter(s => !/\b[1-8]\.[1-8]\b|^(and|or|is|are|was|were|to|through|has|have)\b/i.test(s.words));
+  const start = list.findLast(s => !s.r && !s.c)?.n ?? Infinity;
+  const goal = (goals.findLast(g => g[0] < start) || goals[0] || [0, ""])[1];
+  if (list.length < 8 && table.length >= 8) return {goal, steps: table.slice(-8)};
+  // The last one wins, so a corrected step can go below the list. A whole sentence only fills an empty square.
+  const steps = EIGHT.map(() => EIGHT.map(() => "")), sentence = s => s.words.length > 40 && /[.!?]$/.test(s.words);
+  for (const s of list) if (s.words && !sentence(s)) steps[s.r][s.c] = s.words;
+  for (const s of list) steps[s.r][s.c] ||= s.words;
   return {goal, steps};
 }
 function problemWith(steps) {
@@ -252,7 +253,7 @@ function problemWith(steps) {
   }));
   if (missing.length === 64) return "I couldn't find any steps in that. Copy the whole list your AI wrote. Each line looks like \u201c1.1 Walk for ten minutes\u201d.";
   if (missing.length) return `I found ${64 - missing.length} of the 64 steps. Ask your AI for the whole list again, or for the missing ones, and add them below the rest: ${missing.slice(0, 12).join(", ")}${missing.length > 12 ? " and more" : ""}.`;
-  if (twice.length) return `Some steps are there twice. Ask your AI for new ones for ${twice.join(", ")}, or change them in the box.`;
+  if (twice.length) return `Some steps are there twice. Ask your AI for new ones for ${twice.join(", ")} and add them below the rest.`;
   return "";
 }
 // A card someone opens, from a file or from this browser. Anything that isn't one gives null.
@@ -424,6 +425,7 @@ function refresh() { keep(); show(); }
 function toggle(x) {
   const {card} = state, had = card.done.includes(x), inList = document.activeElement?.closest("#three");
   card.done = had ? card.done.filter(d => d !== x) : [...card.done, x].sort();
+  setToday();
   refresh();
   if (inList) $("three").querySelector(`[data-square="${x}"]`)?.focus();
   $("note").replaceChildren(el("span", {textContent: `\u201c${words(card, x)}\u201d ${had ? "is open again." : "is done."}`}),

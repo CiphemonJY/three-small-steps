@@ -281,7 +281,9 @@ class Page(unittest.TestCase):
         bold = "\n".join(f"- **{r}.{c}** \u2013 {s}" for r, row in enumerate(steps, 1) for c, s in enumerate(row, 1))
         table = "| Area | " + " | ".join(f"Column {n}" for n in range(1, 9)) + " |\n" + "|---" * 9 + "|\n"
         table += "\n".join(f"| {r} | " + " | ".join(row) + " |" for r, row in enumerate(steps, 1))
-        remarks = "Goal: here is your plan!\n1.1 is where to start.\n\n" + block + "\n1.1 and 2.1 are your key steps.\nGoal: have fun"
+        areas = re.sub(r"(?m)^(\d)\.1 ", r"\nArea \1\n\1.1 ", block.replace("4.4 Say", "4.4 Old words\n4.4 Say"))
+        remarks = "Goal: here is your plan!\n1.1 is where to start.\n" + areas + "\n1.1 and 2.1 are your key steps.\nGoal: have fun"
+        remarks += "\n3.4 and 7.7 were wrong, sorry!\n1.1 This is the first thing you should do tomorrow morning."
         code = self.page[self.page.index("const tidy ="):self.page.index("// A card someone opens")]
         code = "const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];" + code + f"""
         const [days, lists, card] = {json.dumps([days, [block, bold, table, remarks], card.check({**EXAMPLE, "done": ["6.1", "3.1", "8.1", "5.1"]})])};
