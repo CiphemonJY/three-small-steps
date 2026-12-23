@@ -74,7 +74,7 @@ class Pick(unittest.TestCase):
         while len(done) < 64:
             done += pick.next_three(dob, done)
         words = [EXAMPLE["steps"][r - 1][c - 1] for r, c in done]
-        for early, late in [("Pick a 5K race", "Sign up for the race"), ("Sign up for the race", "Mark race day"), ("Mark race day", "Pack your race bag")]:
+        for early, late in [("Pick a 5K 8+ weeks away", "Sign up for the race"), ("Sign up for the race", "Mark race day"), ("Mark race day", "Pack your race bag")]:
             self.assertLess(words.index(early), words.index(late))
         self.assertEqual(EXAMPLE["order"], pick.row_order(dob))
 
@@ -147,7 +147,7 @@ class Card(unittest.TestCase):
     def test_dated_steps_can_be_outlined_instead(self):
         with tempfile.TemporaryDirectory() as d:
             a, src = os.path.join(d, "a.png"), os.path.join(ROOT, "examples", "run-my-first-5k.json")
-            self.assertEqual([n["square"] for n in card.main([src, a, "--next", "Pick a 5K race"])["next"]], ["5.1"])
+            self.assertEqual([n["square"] for n in card.main([src, a, "--next", "Pick a 5K 8+ weeks away"])["next"]], ["5.1"])
             self.assertEqual(card.main([src, a, "--next", "none"])["next"], [])
 
     def test_converted_and_damaged_pictures_say_what_to_do(self):
@@ -216,7 +216,7 @@ class Card(unittest.TestCase):
             (lambda c: c.pop("goal"), "goal"),
             (lambda c: c["steps"].pop(), "8 rows"),
             (lambda c: c["steps"][2].pop(), "Row 3"),
-            (lambda c: c["steps"][0].__setitem__(0, "Pick a 5K race"), "twice"),
+            (lambda c: c["steps"][0].__setitem__(0, "Pick a 5K 8+ weeks away"), "twice"),
             (lambda c: c["steps"][0].__setitem__(0, "Congratulate extraordinarily uncharacteristic people"), "Too long"),
             (lambda c: c.__setitem__("goal", "Run \U0001f3c3 fast"), "emoji"),
             (lambda c: c.__setitem__("goal", "word " * 80), "goal is too long"),

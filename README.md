@@ -3,21 +3,22 @@
 **Don't know where to start? Start with three small things. Then show a friend.**
 
 <p align="center">
-  <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K race and Pack your race bag. Three are outlined with the words Start here: Run a bit, walk a bit; Choose your run days; Take a rest day.">
+  <img src="examples/run-my-first-5k.png" width="480" alt="A goal card headed 64 small steps to Run my first 5K. Eight rows of eight squares each hold a small step, such as Walk for ten minutes, Pick a 5K 8+ weeks away and Pack your race bag. Three are outlined with the words Start here: Walk for ten minutes; Choose your run days; Pick a rest day.">
 </p>
 
-Big goals and New Year's resolutions are easy to set and hard to start. Tell your AI the goal, and it cuts it into 64 small steps on one card.
+Big goals and New Year's resolutions are easy to set and hard to start. Tell your AI the goal, and it cuts it into 64 small steps on one card. They get you to the goal, and each row grows a small habit you can keep after.
 
 1. **Make your card.**
-2. **Do three small things.** The other 61 can wait.
+2. **Do three small things.** You finish each square once. The other 61 can wait.
 3. **Show a friend.**
 4. **Come back tomorrow** and watch it fill in.
 
 What makes it work:
 
+- **Reach the goal, keep the habits.** Each row is one small habit. It starts with something tiny, comes back a little harder each time, and ends with something you had to work for. "Walk 3 times this week" can stay open while you do the others.
 - **You get your own goal card** as a picture to save, share or print, in a color you like.
-- **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it. If your AI is connected to your calendar, ask it to find days for them.
-- **It fits you.** Your AI uses what it already knows about you, or asks a couple of short questions.
+- **Key steps come first**, and the rest follow in an order that makes sense. You pick a race before you pack for it. Your AI can put the practice on your calendar, or write you a simple weekly plan. It asks first.
+- **It fits you.** Your AI interviews you first, one short question at a time, and skips what it already knows. Say "just make it" to skip the rest.
 - **Too big? It gets smaller.** Say so, and your AI swaps that step for one that takes five minutes.
 - **It's free**, with nothing to buy, and it works for almost any goal.
 
@@ -30,11 +31,28 @@ Never used AI much? Start here. Open any AI chat app, such as Claude, ChatGPT or
 ```
 My goal: run my first 5K
 
-First, tell me in two lines what you already know about me that could help, so I can correct it, and wait for my answer. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
+First, interview me, so the steps fit my life. Don't write any steps yet. Ask one short question at a time, wait for each answer, and ask again if I'm vague. Skip what you already know about me, but tell me what you're using. Find out:
+- what reaching this looks like, and by when
+- why it matters to me now
+- where I'm starting from
+- what I've tried, and what got in the way
+- what a normal week looks like, and when I'm free
+- what I have to work with: gear, money, people
+- what to avoid, like injuries or things I hate
+Then tell me what you heard in a few lines, and wait for me to say it's right. If I say "just make it" at any point, stop asking and use your best guesses.
 
-Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. The columns are the order: column 1 has the key steps, and no step may need one from its own column or a later one. Each step starts with a verb, is under 30 characters, is small enough for an ordinary day, and sounds like something I'd be glad to do. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
+Then cut my goal into 64 small steps that fit me, as a table with 8 rows and 8 columns. The rows are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. Column 1 has the key steps, and no step may need one from its own column or a later one.
 
-Then pick three steps from column 1 for me to do today. Don't let me choose. If I say one is too big, make it smaller.
+Each row grows one small habit that serves my goal, so the habits stay when I get there. Most steps are real practice, not picking or planning. Start small enough for anyone, come back to the same few basics, a little harder each time, and end with something that takes real effort but is safe for a beginner. For example: Put shoes by the door, Walk for five minutes, Walk for ten minutes, Walk 3 times this week, Walk for 20 minutes, Walk up a hill, Walk 5 times this week, Walk for 45 minutes. One-time jobs my goal needs, like signing up for a race, go where they're useful. If my goal has a finish, like race day, it goes in column 8.
+
+Check all 64, and replace any that break these rules:
+- A stranger would see how it helps with my goal.
+- I can start it right away, without asking "which one?" So "Learn three chords", not "Go over the basics".
+- I can finish it. So "Walk 3 times this week", never "Walk every day", and "Put a water bottle on my desk", not "Drink a glass of water". Steps that take a week come in column 4 or later, and no more than two of them share a column.
+- It starts with a verb, has 30 characters or less and no long words, and isn't on the list twice.
+- It gives away nothing private, and names nobody, because I may share this.
+
+Then pick three steps from column 1 for me to do today. Don't let me choose. After that, offer to put the practice steps into a simple weekly plan. If I ever say a step is too big, give me one that takes five minutes.
 ```
 
 You'll get your steps as a table. For the picture, and three steps picked by code, add the skill.
@@ -69,7 +87,7 @@ With the skill added, send your AI your last card with one sentence:
 You get today's card back, with those squares filled in and the next three outlined.
 
 <p align="center">
-  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Stretch your calves, Tell a friend you ran, Mark race day. A key at the bottom says which is which: Next up and Done.">
+  <img src="examples/run-my-first-5k-day-5.png" width="400" alt="The same goal card a few days later. It says 14 of 64 at the top. Fourteen squares are filled in and three are outlined with the words Next up: Do your warm-up once, Say “I’m a runner”, Mark race day. A key at the bottom says which is which: Next up and Done.">
 </p>
 
 - **Keep the newest picture.** Your card is the memory, so the last one is all your AI needs. In the same chat, you don't even need to send it.
@@ -89,15 +107,25 @@ It's easier to keep going when someone knows.
 
 > **You:** I want to meet someone this year.
 >
-> **AI:** Good goal. Do you already have a plan for it, or are we starting fresh?
+> **AI:** Good goal. A few quick questions first, one at a time. Say "just make it" whenever you've had enough. What would you like to have by the end of the year?
 >
-> **You:** Starting fresh.
+> **You:** A few good dates, maybe a partner.
 >
 > **AI:** What usually gets in the way?
 >
 > **You:** I'm shy, and I work late.
 >
-> **AI:** Got it: small groups, and days when you're off. When's your birthday? It sets the order your steps come up in.
+> **AI:** When are you free, and where do you feel at ease?
+>
+> **You:** Sundays. Anywhere small and quiet.
+>
+> *(a few more questions)*
+>
+> **AI:** Here's what I heard: a few good dates this year, small quiet places, Sundays, and nothing loud. Did I get that right?
+>
+> **You:** Yes.
+>
+> **AI:** When's your birthday? It sets the order your steps come up in.
 >
 > **You:** May 20, 1990
 >

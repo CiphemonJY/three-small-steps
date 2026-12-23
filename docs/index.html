@@ -78,7 +78,7 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
   <div id="make" class="two">
     <div>
       <h1>Start with three small things.</h1>
-      <p>Turn your goal into a card of 64 small steps. You do three a day. This page makes the picture, and your AI app writes the steps.</p>
+      <p>Turn your goal into a card of 64 small steps. Do three a day. Reach the goal, keep the habits. This page makes the picture, and your AI app writes the steps.</p>
       <div id="old" hidden><p>A new card takes the place of the one you have, so save its picture first.</p><button id="back" class="quiet">Go back to my card</button></div>
     </div>
     <div class="picture"><canvas id="example" role="img" aria-label="An example goal card headed 64 small steps to Run my first 5K, a few days in. Fourteen of its 64 squares are filled in, marked Done, and three are outlined, marked Next up."></canvas></div>
@@ -89,7 +89,7 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
         <input id="goal" autocomplete="off" maxlength="120" placeholder="run my first 5K">
         <button id="copy" class="main">Copy the message</button>
         <p id="copied" class="soft" role="status"></p>
-        <p>Paste it into Claude, ChatGPT, Gemini or any AI chat app, and answer its questions. Then copy the list it writes.</p>
+        <p>Paste it into Claude, ChatGPT, Gemini or any AI chat app. It asks you a few short questions first, so the steps fit you. Say “just make it” to skip them. Then copy the list it writes.</p>
         <details><summary>See the message</summary><pre id="shown" tabindex="0"></pre></details>
       </section>
 
@@ -117,6 +117,7 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
     <div>
       <section>
         <h1 id="heading" tabindex="-1">Your three for today</h1>
+        <p class="soft" id="once">You finish each one once. One like “3 times this week” can stay open while you do the others.</p>
         <ul id="three"></ul>
         <p id="cheer" role="status" style="margin-top:14px"></p>
         <button id="more" class="quiet" hidden>Give me three more</button>
@@ -171,16 +172,33 @@ footer{border-top:1.5px solid var(--line);padding-top:18px}
 
 <script type="text/plain" id="message">My goal: {goal}
 
-First, tell me in two lines what you already know about me that could help, so I can correct it, and wait for my answer. If you know nothing about me, ask me up to three short questions instead, one at a time. Don't guess.
+First, interview me, so the steps fit my life. Don't write any steps yet. Ask one short question at a time, wait for each answer, and ask again if I'm vague. Skip what you already know about me, but tell me what you're using. Find out:
+- what reaching this looks like, and by when
+- why it matters to me now
+- where I'm starting from
+- what I've tried, and what got in the way
+- what a normal week looks like, and when I'm free
+- what I have to work with: gear, money, people
+- what to avoid, like injuries or things I hate
+Then tell me what you heard in a few lines, and wait for me to say it's right. If I say "just make it" at any point, stop asking and use your best guesses.
 
-Then cut my goal into 64 small steps that fit me: 8 areas with 8 steps each. The areas are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. Step 1 of each area is its key step. I'll do step 1 of every area before step 2 of any, and so on, so no step may need one with the same step number or a later one. Each step starts with a verb, is under 30 characters with no long words, is small enough for an ordinary day, and sounds like something I'd be glad to do. No two are the same. A stranger should see how every step helps with my goal, so check all 64 and replace any that don't. If my goal is a broad one, everyday steps are fine. Leave out anything private, because I may share this.
+Then cut my goal into 64 small steps that fit me: 8 areas with 8 steps each. The areas are always about my goal: 1 getting my body ready for it, 2 people who can help, 3 doing it, 4 telling and asking people, 5 milestones, 6 making time for it, 7 learning how, 8 recovering and enjoying it. Step 1 of each area is its key step. I'll do step 1 of every area before step 2 of any, and so on, so no step may need one with the same step number or a later one.
+
+Each area grows one small habit that serves my goal, so the habits stay when I get there. Most steps are real practice, not picking or planning. Start small enough for anyone, come back to the same few basics, a little harder each time, and end with something that takes real effort but is safe for a beginner. For example: Put shoes by the door, Walk for five minutes, Walk for ten minutes, Walk 3 times this week, Walk for 20 minutes, Walk up a hill, Walk 5 times this week, Walk for 45 minutes. One-time jobs my goal needs, like signing up for a race, go where they're useful. If my goal has a finish, like race day, it's step 8 of its area.
+
+Check all 64, and replace any that break these rules:
+- A stranger would see how it helps with my goal.
+- I can start it right away, without asking "which one?" So "Learn three chords", not "Go over the basics".
+- I can finish it. So "Walk 3 times this week", never "Walk every day", and "Put a water bottle on my desk", not "Drink a glass of water". Steps that take a week come at step 4 or later, and no more than two of them share a step number.
+- It starts with a verb, has 30 characters or less and no long words, and isn't on the list twice.
+- It gives away nothing private, and names nobody, because I may share this.
 
 Write them in one code block that I can copy. Its first line is "Goal: " and my goal in a few words. Then come 64 lines, each with the area, a dot, the step number and the step, like this:
 1.1 Walk for ten minutes
 No emoji, and nothing else in the block.
 
-Don't pick where I start. Tell me to paste the block at ciphemonjy.github.io/three-small-steps, which draws my card and gives me my first three. If I ever say a step is too big, give me one that takes five minutes.</script>
-<script type="application/json" id="sample">{"goal": "Run my first 5K", "color": "green", "order": [6, 3, 8, 5, 2, 7, 4, 1], "steps": [["Walk for ten minutes", "Stretch your calves", "Drink water, then run", "Do ten squats", "Warm up your ankles", "Do ten lunges", "Have a snack, then run", "Try your race breakfast"], ["Ask a runner for a tip", "Invite a friend to run", "Run with a friend", "Find a run club", "Jog with a neighbor", "Thank your run buddy", "Invite friends to cheer", "Plan a post-race brunch"], ["Run a bit, walk a bit", "Jog for two songs", "Run an easy loop", "Run for ten minutes", "Run up a small hill", "Run one slow mile", "Run two slow miles", "Run part of the route"], ["Share your 5K goal", "Tell a friend you ran", "Ask how a first race feels", "Say “I’m a runner”", "Post a run photo", "Share what keeps you going", "Tell family the race day", "Share your race plan"], ["Pick a 5K race", "Sign up for the race", "Write down one run", "Count your runs so far", "Run a little farther", "Time one mile", "Map the race route", "Set a kind race goal"], ["Choose your run days", "Put shoes by the door", "Mark race day", "Lay out your run clothes", "Plan a rainy day run", "Make a run playlist", "Plan your race morning", "Pack your race bag"], ["Read a 5K plan", "Get help picking shoes", "Learn one warm-up", "Learn to pace a run", "Watch a running form video", "Note how a run felt", "Read a first-race story", "Look up race day tips"], ["Take a rest day", "Walk to cool down", "Sleep well before a run", "Put your legs up", "Soak tired feet", "Run without a watch", "Take a gentle jog", "Rest up for race day"]], "done": ["1.1", "2.1", "2.2", "3.1", "3.2", "4.1", "5.1", "5.2", "6.1", "6.2", "7.1", "7.2", "8.1", "8.2"]}</script>
+Don't pick where I start. Tell me to paste the block at ciphemonjy.github.io/three-small-steps, which draws my card and gives me my first three. After that, offer to put the practice steps into a simple weekly plan. If I ever say a step is too big, give me one that takes five minutes.</script>
+<script type="application/json" id="sample">{"goal": "Run my first 5K", "color": "green", "order": [6, 3, 8, 5, 2, 7, 4, 1], "steps": [["Learn one warm-up", "Do your warm-up once", "Do five slow squats", "Bring water on one run", "Warm up before 2 runs", "Do ten slow squats", "Test a race-day breakfast", "Do ten slow lunges"], ["Ask a runner for a tip", "Invite a friend to run", "Run with a friend", "Find a run club", "Run with a group once", "Invite friends to cheer", "Plan a post-race brunch", "Thank your run buddy"], ["Walk for ten minutes", "Run a bit, walk a bit", "Run-walk for 15 minutes", "Run-walk twice this week", "Jog for one song", "Run-walk one slow mile", "Run-walk two slow miles", "Run-walk 3 days this week"], ["Share your 5K goal", "Say “I’m a runner”", "Text a friend after a run", "Ask someone about their 5K", "Share a run photo", "Tell family the race day", "Share what got easier", "Teach someone your warm-up"], ["Pick a 5K 8+ weeks away", "Sign up for the race", "Start a run log", "Log one run", "Count your runs so far", "Log 3 more runs", "Time one slow mile", "Finish your first 5K"], ["Choose your run days", "Set a run-day reminder", "Mark race day", "Lay out your run clothes", "Plan a rainy day run", "Run on a busy day", "Pack your race bag", "Plan next month’s runs"], ["Read a beginner 5K plan", "Get help picking shoes", "Read how to run slowly", "Do one easy-pace run", "Watch a running form video", "Practice form on one run", "Map the race route", "Run-walk up a small hill"], ["Pick a rest day", "Take one full rest day", "Cool down after one run", "Stretch after one run", "Pick a bedtime for rest", "In bed on time 3 nights", "Plan rest before race day", "Take two full rest days"]], "done": ["1.1", "2.1", "2.2", "3.1", "3.2", "4.1", "5.1", "5.2", "6.1", "6.2", "7.1", "7.2", "8.1", "8.2"]}</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -228,7 +246,7 @@ function readList(text) {
   text.split(/\r?\n/).forEach((line, n) => {
     const g = line.match(/^[\s>*_`#"-]*(?:(?:my )?goal|objetivo|meta|objectif|ziel|\u76ee\u6a19|\u76ee\u6807)[\s*_]*[:\uff1a][\s*_]*(.+?)[\s*_`"]*$/i);
     if (g) return goals.push([n, tidy(g[1])]);
-    const s = line.match(/^[\s>*_`|#-]*([1-8])\s?[.,]\s?([1-8])(?!\d)[\s.:)*_`|\u2013\u2014-]+(.+?)[\s*_`|]*$/);
+    const s = line.match(/^[\s>*_`|#\u2022-]*([1-8])\s?[.,]\s?([1-8])(?!\d)[\s.:)*_`|\u2013\u2014-]+(.+?)[\s*_`|]*$/);
     if (s) return found.push({r: s[1] - 1, c: s[2] - 1, words: tidy(s[3]), n});
     const cells = line.replace(/^\s*\||\|\s*$/g, "").split(/\||\t/).map(c => tidy(c.replace(/\*\*|`/g, "")));
     if (cells.length >= 8 && cells.length <= 10 && cells.slice(-8).every(c => /[^\s\d:.-]/.test(c) && !/^col(umn)?\b.*\d$/i.test(c))) table.push(cells.slice(-8));
@@ -406,8 +424,8 @@ function show() {
     tick.setAttribute("aria-pressed", done); tick.dataset.square = x;
     return el("li", {}, tick, ...(done ? [] : [el("button", {className: "quiet", textContent: "Too big?", ariaLabel: `Too big? ${words(card, x)}`, onclick: () => change(x, true)})]));
   })));
-  $("cheer").textContent = all ? "Look at that card. Show someone." : left ? "" : "That's today done. Show a friend, then come back tomorrow.";
-  $("more").hidden = all || left > 0;
+  $("cheer").textContent = all ? "Look at that card. Show someone. Then ask your AI for a next card with the habits you want to keep." : left === today.squares.length ? "" : left ? "Nice. Show a friend, if you like." : "That's today done. Show a friend, then come back tomorrow.";
+  $("more").hidden = all || left > 0; $("once").hidden = all;
   const at = draw($("live"), card), pct = (n, of) => `${n / of * 100}%`;
   if (!$("squares").children.length) $("squares").append(...EIGHT.flatMap(r => EIGHT.map(c => {
     const b = el("button", {onclick: () => toggle(`${r}.${c}`)}); b.dataset.square = `${r}.${c}`; return b;
