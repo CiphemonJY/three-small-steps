@@ -10,6 +10,7 @@ import tempfile
 import unittest
 import zipfile
 from datetime import date, timedelta
+from urllib.parse import parse_qs, urlsplit
 from random import Random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -272,6 +273,25 @@ class Page(unittest.TestCase):
     def test_loads_nothing_from_elsewhere(self):
         self.assertIn("default-src 'none'", self.page)
         self.assertNotRegex(self.page, r"<link|<script[^>]* src|<img[^>]* src|@import|fetch\(|XMLHttpRequest|sendBeacon")
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
+    def test_calendar_routine(self):
+        code = self.page[self.page.index("const DAYS ="):self.page.index("const planned =")]
+        js = 'const tidy = s => s.trim();\n' + code + '''
+        const r = routine("Run, then stretch; " + "\u00e9".repeat(60), ["MO", "TH"], "23:45", 30, 6, new Date(2026, 11, 29, 20));
+        console.log(JSON.stringify([calendarFile(r, "x"), googleLink(r), routine("Run", [], "18:00", 30, 6), routine("Run", ["MO"], "", 30, 6), googleLink(routine("Run", ["SU"], "02:30", 30, 6, new Date(2027, 2, 13, 9)))]))'''
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, encoding="utf-8", env={**os.environ, "TZ": "America/New_York"})
+        self.assertEqual(out.stderr, "")
+        file, link, no_days, no_time, clocks_change = json.loads(out.stdout)
+        self.assertEqual((no_days, no_time), (None, None))
+        self.assertTrue(all(len(line.encode()) <= 75 for line in file.split("\r\n")))
+        lines = file.replace("\r\n ", "").split("\r\n")
+        rule = "RRULE:FREQ=WEEKLY;BYDAY=MO,TH;COUNT=12"
+        for line in ["DTSTART:20261231T234500", "DTEND:20270101T001500", rule, "SUMMARY:Run\\, then stretch\\; " + "\u00e9" * 60]:
+            self.assertIn(line, lines)
+        self.assertEqual(parse_qs(urlsplit(clocks_change).query)["dates"], ["20270314T023000/20270314T030000"])
+        sent = parse_qs(urlsplit(link).query)
+        self.assertEqual((sent["dates"], sent["recur"], sent["ctz"]), (["20261231T234500/20270101T001500"], [rule], ["America/New_York"]))
 
     @unittest.skipUnless(shutil.which("node"), "needs Node.js")
     def test_same_order_and_reads_lists(self):
