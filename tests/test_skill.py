@@ -266,7 +266,10 @@ class Page(unittest.TestCase):
     def test_same_fonts_colors_and_message(self):
         message = re.search(r'id="message">(.*?)</script>', self.page, re.S).group(1)
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
-            self.assertIn(message.replace("{goal}", "run my first 5K"), f.read())
+            # Posts on social media send people to this heading, to copy the text and change its first line.
+            start = f.read().split("### Just try it\n")[1].split("\n### ")[0]
+        self.assertIn("```\n" + message.replace("{goal}", "run my first 5K") + "\n```", start)
+        self.assertTrue(message.startswith("My goal: {goal}\n"))
         for weight in ("regular", "bold"):
             with open(os.path.join(ROOT, "skills", "three-small-steps", "scripts", f"font_{weight}.txt"), encoding="ascii") as f:
                 self.assertIn("".join(f.read().split()), self.page)

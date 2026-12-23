@@ -24,14 +24,13 @@ What makes it work:
 
 ## Get it
 
-### On your phone, with nothing to install
+### Just try it
 
-**[Make a card](https://ciphemonjy.github.io/three-small-steps/)**
+Never used AI much? Start here. There's nothing to install.
 
-The page gives you a message for your AI. Paste it into any AI chat app, such as Claude, ChatGPT or Gemini, answer its questions, and paste its list back. You get your card and your first three steps. Tap a square when it's done, and save the new picture to share. When you want a set time for it, the page can fill in a repeating event for your calendar.
-
-<details>
-<summary>The message, if you'd rather copy it from here</summary>
+1. Copy this text into any AI chat app, such as Claude, ChatGPT or Gemini. Change the first line to your goal, then answer its questions.
+2. Copy the list it writes, and paste it into **[the card page](https://ciphemonjy.github.io/three-small-steps/)**. You get your card and your first three steps.
+3. Tap a square when it's done, and save the new picture to share.
 
 ```
 My goal: run my first 5K
@@ -65,7 +64,7 @@ No emoji, and nothing else in the block.
 Don't pick where I start. Tell me to paste the block at ciphemonjy.github.io/three-small-steps, which draws my card and gives me my first three. After that, offer to turn the practice into two or three repeating routines, at times that suit me, with an end date. Put them on my calendar if you can and I say yes. Otherwise write a simple weekly plan I can copy. If I ever say a step is too big, give me one that takes five minutes.
 ```
 
-</details>
+The page can also fill in a repeating event for your calendar, when you want a set time for it.
 
 ### Add it to Claude
 
