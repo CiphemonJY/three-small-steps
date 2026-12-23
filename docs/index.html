@@ -234,7 +234,7 @@ function readList(text) {
     if (cells.length >= 8 && cells.length <= 10 && cells.slice(-8).every(c => /[^\s\d:.-]/.test(c) && !/^col(umn)?\b.*\d$/i.test(c))) table.push(cells.slice(-8));
   });
   // Leaves out remarks about the list, like "1.1 and 2.1 are your key steps" or "1.1 is a good start".
-  const list = found.filter(s => !/\b[1-8]\.[1-8]\b|^(and|or|is|are|was|were|to|through|has|have)\b/i.test(s.words));
+  const list = found.filter(s => !/\b[1-8]\.[1-8]\b|^(and|or|is|are|was|were|to|through|has)\b/i.test(s.words));
   const start = list.findLast(s => !s.r && !s.c)?.n ?? Infinity;
   const goal = (goals.findLast(g => g[0] < start) || goals[0] || [0, ""])[1];
   if (list.length < 8 && table.length >= 8) return {goal, steps: table.slice(-8)};
